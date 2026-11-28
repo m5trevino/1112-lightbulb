@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import Lamp from '../components/Lamp.astro';
 import Legend from '../components/Legend.astro';
+import SisterLink from '../components/SisterLink.astro';
 import MethodProvenance from '../components/MethodProvenance.astro';
 import findings from '../data/findings.json';
 import eventMarkers from '../data/timeline_event_markers.json';
@@ -51,6 +52,8 @@ const headline = (t) => {
       </div>
     </aside>
   </section>
+
+  <SisterLink />
 
   <!-- 2. WHAT MATTERS MOST -->
   <section class="section">

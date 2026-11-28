@@ -1,0 +1,21 @@
+---
+// Cross-link to the sister project (multi-model face verification console).
+export const MULTI_MODEL_URL = 'https://multi-model-console.netlify.app';
+---
+<a class="sister panel" href={MULTI_MODEL_URL} rel="noopener">
+  <span class="lamp lamp--support lamp--lg" aria-hidden="true"></span>
+  <span class="sister-txt">
+    <span class="engrave">Sister project</span>
+    <b>MULTI-MODEL · Face Verification Console</b>
+    <span class="sister-sub">Four face-recognition models (Buffalo_L, ArcFace, Facenet512, GhostFaceNet) compared with DeepFace. Every number is copied from the notebook's own report.</span>
+  </span>
+  <span class="sister-go">Open ↗</span>
+</a>
+<style>
+  .sister { display: flex; align-items: center; gap: 18px; margin-top: 22px; padding: 18px 24px; text-decoration: none; color: var(--text); }
+  .sister:hover { filter: brightness(1.12); }
+  .sister-txt { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .sister-txt b { font-size: 1.08rem; }
+  .sister-sub { color: var(--text-2); font-size: .92rem; }
+  .sister-go { font-family: var(--mono); font-weight: 700; color: var(--amber-hot); letter-spacing: .1em; }
+</style>
