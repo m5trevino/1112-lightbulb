@@ -1,0 +1,35 @@
+---
+// Real visitor counter: /api/visits (netlify/functions/visits.mjs, Netlify Blobs).
+// One hit per browser session; shows "offline" rather than a made-up number if the function is unreachable.
+---
+<div class="visit-counter plate" aria-live="polite">
+  <span class="engrave">Visitors</span>
+  <span class="vc-odo" id="vc-odo"><span class="vc-d">-</span></span>
+  <span class="engrave vc-note" id="vc-note">counting…</span>
+</div>
+<script>
+  (async () => {
+    const box = document.getElementById('vc-odo');
+    const note = document.getElementById('vc-note');
+    if (!box || !note) return;
+    try {
+      const counted = sessionStorage.getItem('lb_counted');
+      const res = await fetch('/api/visits', { method: counted ? 'GET' : 'POST' });
+      if (!res.ok) throw new Error(String(res.status));
+      const d = await res.json();
+      if (typeof d.count !== 'number') throw new Error('bad');
+      if (!counted) sessionStorage.setItem('lb_counted', '1');
+      box.innerHTML = String(d.count).padStart(6, '0').split('').map((c) => `<span class="vc-d">${c}</span>`).join('');
+      note.textContent = 'since launch';
+    } catch (_) {
+      note.textContent = 'counter offline';
+    }
+  })();
+</script>
+<style>
+  .visit-counter { display: inline-flex; align-items: center; gap: 12px; padding: 10px 16px; }
+  .vc-odo { display: inline-flex; gap: 3px; padding: 4px; background: #050505; border-radius: 7px; box-shadow: inset 0 2px 8px rgba(0,0,0,.9), 0 0 0 1px #3b342b; }
+  .vc-d { display: inline-block; width: 20px; height: 30px; line-height: 30px; text-align: center; font-family: var(--mono); font-weight: 700; font-size: 1.05rem; color: #f6efe0;
+    background: linear-gradient(180deg,#1c1c1c,#2e2e2e 48%,#111 52%,#262626); border-radius: 4px; box-shadow: inset 0 1px 0 rgba(255,255,255,.12); }
+  .vc-note { font-size: .56rem; }
+</style>

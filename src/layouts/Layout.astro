@@ -1,5 +1,6 @@
 ---
 import Analytics from '../components/Analytics.astro';
+import VisitCounter from '../components/VisitCounter.astro';
 import '../styles/console.css';
 export interface Props { title: string; }
 const { title } = Astro.props;
@@ -62,6 +63,7 @@ const groups = [
   <footer class="footer">
     <div class="wrap footer-inner">
       <div class="engrave">1112 King Rd · Forensic Audio Analysis</div>
+      <VisitCounter />
       <div class="footer-legend">
         <span><i class="lamp lamp--sm lamp--critical"></i> Critical</span>
         <span><i class="lamp lamp--sm lamp--high"></i> High</span>
