@@ -3,7 +3,7 @@
 // with retries so concurrent hits are not lost. No seed value: the count starts at 0.
 import { getStore } from "@netlify/blobs";
 
-const KEY = "total";
+const KEY = "visits-since-2026-11-28T13-30";  // restarted after deploy testing so test hits are not counted
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
