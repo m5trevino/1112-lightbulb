@@ -1,0 +1,18 @@
+{
+ "tag": "C_D1_seed2",
+ "clip": "/content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_1_023810_2MIN.wav",
+ "seed": 2,
+ "scores": {
+  "people talking normally for the first 20 seconds": -0.036073919385671616,
+  "anger or arguing voices around 48 seconds": 0.17486733198165894,
+  "female spikes or short screams at 60 to 67 seconds": 0.011755608953535557,
+  "faint voices getting faster, possibly arguing through 84 seconds": 0.10903911292552948,
+  "faint male voice in pain around 90 seconds": 0.2309829741716385,
+  "loud yelp sound at 92 to 94 seconds, not anger": 0.06145307794213295,
+  "faint whimpering and fast yelling or whimper spikes at 96 to 98 seconds": 0.1762792468070984,
+  "weird loud non-slam non-bang non-yell sound at 109 seconds": 0.3181315064430237,
+  "faint talking or yelling from 110 to 120 seconds": 0.2533456087112427,
+  "overall chaotic or distressed human voices": 0.12763863801956177,
+  "normal quiet background night sounds or silence": 0.19833146035671234
+ }
+}

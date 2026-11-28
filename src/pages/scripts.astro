@@ -6,31 +6,33 @@ const scripts = [
     name: "vggish_analysis.py",
     title: "VGGish Acoustic Activation Analysis",
     model: "VGGish",
-    description: "Extracts 128-dimensional embeddings from audio and computes activation norms to detect acoustic salience peaks.",
-    requirements: ["tensorflow", "tensorflow_hub", "numpy", "matplotlib", "scipy"],
-    inputs: "WAV files (16kHz mono)",
+    description: "Extracts 128-dimensional embeddings and computes mean |embedding| per 0.96 s frame (the metric behind every VGGish number on this site). An earlier version of this page showed an L2-norm variant, which gives different values.",
+    requirements: ["tensorflow", "tensorflow_hub", "librosa", "numpy", "matplotlib"],
+    inputs: "The 44.1 kHz 2-minute WAVs (resampled to 16 kHz in code)",
     outputs: "PNG plots with activation peaks marked",
     code: `import tensorflow as tf
 import tensorflow_hub as hub
 import numpy as np
 import matplotlib.pyplot as plt
-from scipy.io import wavfile
+import librosa
 
 # Load VGGish from TensorFlow Hub
 model = hub.load('https://tfhub.dev/google/vggish/1')
 
-# Process audio
-sr, wav_data = wavfile.read(clip_path)
-if len(wav_data.shape) > 1:
-    wav_data = np.mean(wav_data, axis=1)
+# VGGish needs 16 kHz mono; librosa resamples the 44.1 kHz clip in code
+y, sr = librosa.load(clip_path, sr=16000, mono=True)
 
 # Extract embeddings (128-dim per 0.96s window)
-embeddings = model(wav_data)
-norms = np.linalg.norm(embeddings, axis=1)
+embeddings = model(y)
+
+# Activation = mean absolute value over the 128 dimensions
+activation = np.mean(np.abs(embeddings.numpy()), axis=1)
 
 # Find peak activation
-peak_frame = np.argmax(norms)
-peak_time = peak_frame * 0.96  # VGGish hop size`
+peak_frame = np.argmax(activation)
+peak_time = peak_frame * 0.96  # VGGish hop size
+print(f"VGGish Peak Acoustic Novelty Detected at: {peak_time:.2f} seconds")
+print(f"Peak Activation: {activation[peak_frame]:.3f}")`
   },
   {
     name: "beats_analysis.py", 
@@ -82,11 +84,13 @@ processor = ClapProcessor.from_pretrained("laion/clap-htsat-unfused")
 
 # Text descriptions to match
 text_descriptions = [
-    "loud male voice saying stop urgently",
-    "woman screaming in terror",
-    "mechanical impact bang",
-    # ... (21 total queries)
+    "loud male voice saying no or stop urgently early in the clip",
+    "faint muffled female screaming or distress cries",
+    "overall chaotic multi-person distress yelling screaming and impacts",
+    # ... (21 total queries; 41 in the Prime Suspect 5 s-window run)
 ]
+# NOTE: the processor crops audio longer than 10 s to a RANDOM 10 s window.
+# Fix the seed (random / numpy / torch) or scores change on every run.
 
 # Process audio chunks
 inputs = processor(text=text_descriptions, audio=[chunk], 
@@ -103,19 +107,18 @@ sim = (audio_emb @ text_emb.T).squeeze().cpu().numpy()`
 ---
 
 <Layout title="Analysis Scripts | 1112 King Rd">
-  <div class="container">
-    <header class="page-header">
-      <h1 class="glitch" data-text="ANALYSIS SCRIPTS">ANALYSIS SCRIPTS</h1>
+    <header class="page-head panel screws">
+      <span class="eyebrow">How it was done · downloads</span>
+      <h1 class="h-display">ANALYSIS SCRIPTS</h1>
       <p class="subtitle">Reproducible Research - Download & Rerun Our Analysis</p>
     </header>
 
     <section class="intro">
       <p class="lead">
-        Full transparency: these are the exact scripts used to generate our findings. 
-        Anyone can download them, install the requirements, and reproduce our results. 
-        This is the standard for scientific reproducibility.
+        These are the scripts behind the numbers on this site, condensed. Run them on the same
+        2-minute clips (120 s, 44.1 kHz mono cuts of the camera audio, no enhancement) and you should get the same VGGish peaks.
       </p>
-      <div class="repro-box">
+      <div class="repro-box panel">
         <h3>Quick Reproduction Guide</h3>
         <ol>
           <li>Download the 5 audio clips from our evidence page</li>
@@ -128,7 +131,7 @@ sim = (audio_emb @ text_emb.T).squeeze().cpu().numpy()`
     </section>
 
     {scripts.map((script) => (
-      <section class="script-section">
+      <section class="script-section panel screws">
         <div class="script-header">
           <div class="script-title-group">
             <span class="model-badge">{script.model}</span>
@@ -137,7 +140,7 @@ sim = (audio_emb @ text_emb.T).squeeze().cpu().numpy()`
           <a 
             href={`/scripts/${script.name}`} 
             download 
-            class="download-btn"
+            class="download-btn brass"
           >
             <span class="icon">↓</span>
             Download {script.name}
@@ -145,7 +148,7 @@ sim = (audio_emb @ text_emb.T).squeeze().cpu().numpy()`
         </div>
 
         <div class="script-content">
-          <div class="script-meta">
+          <div class="script-meta screen">
             <div class="meta-item">
               <span class="label">Inputs:</span>
               <span class="value">{script.inputs}</span>
@@ -162,22 +165,19 @@ sim = (audio_emb @ text_emb.T).squeeze().cpu().numpy()`
 
           <p class="script-desc">{script.description}</p>
 
-          <div class="code-block">
-            <div class="code-header">
+          <details class="drawer code-block"><summary>View code excerpt<span class="hint code-header">
               <span class="filename">{script.name}</span>
               <span class="lang">Python</span>
-            </div>
-            <pre><code>{script.code}</code></pre>
-          </div>
+            </span></summary><pre class="screen"><code>{script.code}</code></pre></details>
         </div>
       </section>
     ))}
 
-    <section class="requirements-section">
-      <h2>Complete Requirements</h2>
-      <div class="req-box">
+    <section class="requirements-section section">
+      <div class="section-head"><h2 class="h-section">Complete Requirements</h2><span class="rule"></span></div>
+      <div class="req-box panel">
         <p>Save this as <code>requirements.txt</code> and run <code>pip install -r requirements.txt</code>:</p>
-        <pre><code>tensorflow>=2.8.0
+        <pre class="screen"><code>tensorflow>=2.8.0
 tensorflow-hub>=0.12.0
 torch>=1.10.0
 torchaudio>=0.10.0
@@ -191,21 +191,21 @@ tqdm>=4.62.0</code></pre>
       </div>
     </section>
 
-    <section class="verification-section">
-      <h2>Verification Statement</h2>
-      <div class="verify-box">
+    <section class="verification-section section">
+      <div class="section-head"><h2 class="h-section">Verification Statement</h2><span class="rule"></span></div>
+      <div class="verify-box panel">
         <p>
-          These scripts represent the <strong>exact code</strong> used to generate the 
-          findings presented on this site. No post-processing, no cherry-picking, no 
-          hidden steps. What you see is what was run.
+          These are condensed versions of the notebook cells that produced the numbers on this site.
+          The full cells, unchanged apart from a fixed CLAP seed, were re-run on a Colab T4 on 2026-11-28.
+          Raw logs: see <a href="/methodology#provenance">Method &amp; provenance</a>.
         </p>
         <p>
           If you run these scripts on the same audio files, you should get:
         </p>
         <ul>
-          <li>VGGish: Same peak times (±0.96s resolution) and activation values</li>
-          <li>BEATs: Same spike detection with 1.8σ threshold</li>
-          <li>CLAP: Same similarity heatmaps (±chunking variance)</li>
+          <li>VGGish: the same peak times and values. Reproduced exactly on 2026-11-28 (e.g. 102.72 s / 0.835).</li>
+          <li>BEATs: a flat activation (every spike 0.312–0.318) with the 1.8σ threshold.</li>
+          <li>CLAP: the same top labels. Scores on audio longer than 10 s move with the random seed (Distress #1: 0.26–0.38).</li>
         </ul>
         <p class="note">
           Minor variations may occur due to:
@@ -215,274 +215,30 @@ tqdm>=4.62.0</code></pre>
         </p>
       </div>
     </section>
-  </div>
 </Layout>
 
+
 <style>
-  .container {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 40px 20px;
-  }
-
-  .page-header {
-    text-align: center;
-    margin-bottom: 60px;
-    border-bottom: 2px solid var(--accent-red);
-    padding-bottom: 30px;
-  }
-
-  .page-header h1 {
-    font-size: 3rem;
-    margin: 0;
-    color: #fff;
-  }
-
-  .subtitle {
-    color: var(--accent-cyan);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1.1rem;
-    margin-top: 10px;
-  }
-
-  .lead {
-    font-size: 1.2rem;
-    line-height: 1.7;
-    color: var(--text-main);
-    text-align: center;
-    max-width: 800px;
-    margin: 0 auto 40px auto;
-  }
-
-  .repro-box {
-    background: rgba(0,240,255,0.05);
-    border: 1px solid rgba(0,240,255,0.2);
-    padding: 30px;
-    border-radius: 4px;
-    max-width: 700px;
-    margin: 0 auto 60px auto;
-  }
-
-  .repro-box h3 {
-    color: var(--accent-cyan);
-    margin: 0 0 20px 0;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  .repro-box ol {
-    color: var(--text-main);
-    line-height: 1.8;
-  }
-
-  .repro-box code {
-    background: rgba(0,0,0,0.3);
-    padding: 2px 8px;
-    border-radius: 3px;
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--accent-cyan);
-  }
-
-  .script-section {
-    background: rgba(0,0,0,0.2);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    margin-bottom: 60px;
-    overflow: hidden;
-  }
-
-  .script-header {
-    background: rgba(255,62,62,0.1);
-    padding: 25px 30px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .script-title-group h2 {
-    margin: 10px 0 0 0;
-    font-size: 1.4rem;
-    color: #fff;
-  }
-
-  .model-badge {
-    background: var(--accent-red);
-    color: #000;
-    padding: 4px 12px;
-    border-radius: 2px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.75rem;
-    font-weight: bold;
-  }
-
-  .download-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: transparent;
-    color: var(--accent-red);
-    border: 2px solid var(--accent-red);
-    padding: 12px 24px;
-    border-radius: 3px;
-    text-decoration: none;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: bold;
-    transition: all 0.2s;
-  }
-
-  .download-btn:hover {
-    background: var(--accent-red);
-    color: #000;
-  }
-
-  .script-content {
-    padding: 30px;
-  }
-
-  .script-meta {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-    margin-bottom: 25px;
-    padding-bottom: 25px;
-    border-bottom: 1px solid var(--border);
-  }
-
-  .meta-item {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .meta-item .label {
-    color: var(--text-dim);
-    font-size: 0.8rem;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  .meta-item .value {
-    color: #fff;
-    font-size: 0.9rem;
-  }
-
-  .script-desc {
-    color: var(--text-main);
-    font-size: 1rem;
-    line-height: 1.6;
-    margin-bottom: 25px;
-  }
-
-  .code-block {
-    background: #0d0d0d;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-
-  .code-header {
-    background: #1a1a1a;
-    padding: 12px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid #333;
-  }
-
-  .code-header .filename {
-    color: #fff;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
-  }
-
-  .code-header .lang {
-    color: var(--text-dim);
-    font-size: 0.75rem;
-  }
-
-  .code-block pre {
-    margin: 0;
-    padding: 20px;
-    overflow-x: auto;
-  }
-
-  .code-block code {
-    color: #d4d4d4;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
-    line-height: 1.5;
-  }
-
-  h2 {
-    color: var(--accent-cyan);
-    font-family: 'JetBrains Mono', monospace;
-    border-left: 4px solid var(--accent-red);
-    padding-left: 20px;
-    margin: 60px 0 30px 0;
-  }
-
-  .req-box {
-    background: rgba(0,0,0,0.3);
-    border: 1px solid var(--border);
-    padding: 30px;
-    border-radius: 4px;
-  }
-
-  .req-box p {
-    color: var(--text-dim);
-    margin: 0 0 20px 0;
-  }
-
-  .req-box pre {
-    background: #0d0d0d;
-    padding: 20px;
-    border-radius: 4px;
-    margin: 0;
-  }
-
-  .req-box code {
-    color: var(--accent-cyan);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
-  }
-
-  .verify-box {
-    background: rgba(255,184,0,0.05);
-    border: 1px solid rgba(255,184,0,0.2);
-    padding: 30px;
-    border-radius: 4px;
-  }
-
-  .verify-box p {
-    color: var(--text-main);
-    line-height: 1.7;
-    margin: 0 0 15px 0;
-  }
-
-  .verify-box ul {
-    color: var(--text-dim);
-    margin: 15px 0;
-    padding-left: 20px;
-  }
-
-  .verify-box li {
-    margin-bottom: 8px;
-  }
-
-  .verify-box .note {
-    border-top: 1px solid rgba(255,184,0,0.2);
-    padding-top: 15px;
-    margin-top: 20px;
-    font-style: italic;
-  }
-
-  @media (max-width: 900px) {
-    .script-meta {
-      grid-template-columns: 1fr;
-    }
-    
-    .script-header {
-      flex-direction: column;
-      gap: 20px;
-      text-align: center;
-    }
-  }
+  .repro-box { margin: 18px 0 26px; }
+  .repro-box h3 { font-family: var(--mono); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); margin-bottom: 8px; }
+  .repro-box ol { margin: 0; padding-left: 20px; color: var(--text); display: grid; gap: 4px; }
+  .script-section { margin-bottom: 18px; padding-top: 30px; }
+  .script-header { display: flex; justify-content: space-between; gap: 14px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .model-badge { font-family: var(--mono); font-size: .62rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-2); padding: 3px 8px; border-radius: 6px; background: #12100d; box-shadow: inset 0 1px 3px rgba(0,0,0,.8); }
+  .script-title-group h2 { font-size: 1.3rem; margin-top: 8px; }
+  .download-btn { text-transform: none; letter-spacing: .02em; }
+  .script-meta { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+  .meta-item { display: flex; flex-direction: column; gap: 2px; }
+  .meta-item .label { font-family: var(--mono); font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-dim); }
+  .meta-item .value { color: #efe6d2; font-size: .88rem; }
+  .script-desc { color: var(--text-2); margin: 14px 0; }
+  .code-header { font-family: var(--mono); }
+  .code-header .filename { margin-right: 10px; color: var(--text-2); }
+  pre.screen { margin: 0; overflow-x: auto; font-family: var(--mono); font-size: .8rem; line-height: 1.55; color: #e3dccb; }
+  pre.screen code { background: none; border: 0; padding: 0; color: inherit; }
+  details.code-block pre { margin: 0 14px 14px; }
+  .req-box p, .verify-box p { color: var(--text-2); }
+  .verify-box ul { color: var(--text); padding-left: 20px; }
+  .verify-box .note { white-space: pre-line; color: var(--text-dim); font-size: .88rem; }
+  @media (max-width: 760px) { .script-meta { grid-template-columns: 1fr; } }
 </style>

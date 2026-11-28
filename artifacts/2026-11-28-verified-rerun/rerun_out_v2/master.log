@@ -1,0 +1,89 @@
+=== START pre (cell_pre.py ) try1 11:03:04
+=== END pre rc=0 11:03:07
+=== START c04_installs (cell_04.py ) try1 11:03:07
+=== END c04_installs rc=0 11:03:28
+=== START c05_gpu (cell_05.py ) try1 11:03:28
+=== END c05_gpu rc=0 11:03:41
+uploads finished 11:03:41
+=== START c02_config (v2_02_config.py ) try1 11:03:41
+=== END c02_config rc=0 11:03:43
+Impact_Event_024244_2MIN.wav          10584078 bytes md5 0b2e84a1e02d06e8d8772e5b56c66bd5 OK
+Distress_Event_3_024258_2MIN.wav      10584078 bytes md5 3fcc80a7fca1ecb1f6c3d54d6c5cc638 OK
+Distress_Event_1_023810_2MIN.wav     44100 Hz 1 ch 120.00 s PCM_16
+Prime_Suspect_024212_2MIN.wav        44100 Hz 1 ch 120.00 s PCM_16
+Distress_Event_2_024230_2MIN.wav     44100 Hz 1 ch 120.00 s PCM_16
+Impact_Event_024244_2MIN.wav         44100 Hz 1 ch 120.00 s PCM_16
+Distress_Event_3_024258_2MIN.wav     44100 Hz 1 ch 120.00 s PCM_16
+OUT_DIR = /content/drive/MyDrive/1112-king/rerun_out_v2
+=== START A_vggish_meanabs (cell_09.py ) try1 11:03:43
+=== END A_vggish_meanabs rc=0 11:04:20
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_1_023810_2MIN.wav
+VGGish Peak Acoustic Novelty Detected at: 105.60 seconds
+Peak Activation: 0.608
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Prime_Suspect_024212_2MIN.wav
+VGGish Peak Acoustic Novelty Detected at: 77.76 seconds
+Peak Activation: 0.647
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_2_024230_2MIN.wav
+VGGish Peak Acoustic Novelty Detected at: 62.40 seconds
+Peak Activation: 0.768
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Impact_Event_024244_2MIN.wav
+VGGish Peak Acoustic Novelty Detected at: 116.16 seconds
+Peak Activation: 0.631
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_3_024258_2MIN.wav
+VGGish Peak Acoustic Novelty Detected at: 102.72 seconds
+Peak Activation: 0.835
+=== START A2_vggish_l2 (cell_11.py ) try1 11:04:20
+=== END A2_vggish_l2 rc=0 11:04:26
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_1_023810_2MIN.wav
+Peak at: 7.68 seconds (norm = 14.002)
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Prime_Suspect_024212_2MIN.wav
+Peak at: 84.48 seconds (norm = 15.066)
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_2_024230_2MIN.wav
+Peak at: 34.56 seconds (norm = 14.802)
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Impact_Event_024244_2MIN.wav
+Peak at: 54.72 seconds (norm = 14.742)
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_3_024258_2MIN.wav
+Peak at: 38.40 seconds (norm = 15.036)
+=== START B_beats (cell_13.py ) try1 11:04:26
+=== END B_beats rc=0 11:05:31
+Detected pretrained BEATs checkpoint
+Processing: Distress_Event_1_023810_2MIN.wav
+Strongest spike at ~59.0s (value 0.318)
+Detected 6 spikes above threshold 0.3171
+Processing: Prime_Suspect_024212_2MIN.wav
+Strongest spike at ~86.9s (value 0.318)
+Detected 98 spikes above threshold 0.3125
+Processing: Distress_Event_2_024230_2MIN.wav
+Strongest spike at ~104.7s (value 0.318)
+Detected 92 spikes above threshold 0.3120
+Processing: Impact_Event_024244_2MIN.wav
+Strongest spike at ~54.9s (value 0.318)
+Detected 93 spikes above threshold 0.3122
+Processing: Distress_Event_3_024258_2MIN.wav
+Strongest spike at ~74.2s (value 0.318)
+Detected 94 spikes above threshold 0.3126
+=== START B2_beats (cell_15.py ) try1 11:05:31
+=== END B2_beats rc=1 11:05:59
+=== START B2_beats (cell_15.py ) try2 11:06:04
+=== END B2_beats rc=1 11:06:05
+=== START C_seed0 (C_s0.py SEED=0 TAG=C_D1_seed0) try1 11:06:05
+=== END C_seed0 rc=1 11:06:07
+=== START C_seed1 (C_s1.py SEED=1 TAG=C_D1_seed1) try1 11:06:07
+=== END C_seed1 rc=1 11:06:08
+=== START C_seed2 (C_s2.py SEED=2 TAG=C_D1_seed2) try1 11:06:08
+=== END C_seed2 rc=1 11:06:09
+=== START C_seed3 (C_s3.py SEED=3 TAG=C_D1_seed3) try1 11:06:09
+=== END C_seed3 rc=1 11:06:11
+=== START C_seed4 (C_s4.py SEED=4 TAG=C_D1_seed4) try1 11:06:11
+=== END C_seed4 rc=1 11:06:12
+=== START C2_D1 (C2.py SEED=0 TAG=C2_D1) try1 11:06:12
+=== END C2_D1 rc=1 11:06:13
+=== START C3_D2 (C3_D2.py C3=D2 SEED=0 TAG=C3_D2) try1 11:06:13
+=== END C3_D2 rc=1 11:06:14
+=== START C3_IMP (C3_IMP.py C3=IMP SEED=0 TAG=C3_IMP) try1 11:06:14
+=== END C3_IMP rc=1 11:06:15
+=== START C3_D3 (C3_D3.py C3=D3 SEED=0 TAG=C3_D3) try1 11:06:15
+=== END C3_D3 rc=1 11:06:16
+=== START C4_PS (C4.py SEED=0 TAG=C4_PS) try1 11:06:16
+=== END C4_PS rc=1 11:06:18
+ALL_DONE 11:06:18

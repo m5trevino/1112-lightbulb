@@ -1,181 +1,226 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Lamp from '../components/Lamp.astro';
+import Legend from '../components/Legend.astro';
+import MethodProvenance from '../components/MethodProvenance.astro';
+import findings from '../data/findings.json';
+import eventMarkers from '../data/timeline_event_markers.json';
+import { triFor, levelOf, anchorOf, RUN_DATE } from '../lib/significance.js';
+
+const forSures = findings.filter(f => f.is_forsure);
+const others = findings.filter(f => !f.is_forsure);
+// rank by reproduced output strength: tier first, then the larger of VGGish peak / CLAP score
+const strength = (f) => { const t = triFor(f.evidence_id); return Math.max(t.vggish.peak, t.clap.scoreNum ?? 0); };
+const rank = { critical: 0, high: 1 };
+const ranked = [...forSures].sort((a, b) => (rank[levelOf(a)] - rank[levelOf(b)]) || (strength(b) - strength(a)));
+const headline = (t) => {
+  if (t.id === '258') return `Highest VGGish salience peak of the five: 0.835 at ${t.vggish.clock}.`;
+  if (t.id === '212') return `CLAP's best match: “panic screaming with high pitch” 0.602 at ${t.clap.clock}.`;
+  if (t.id === '810') return `VGGish peak 0.608 at ${t.vggish.clock}. CLAP's top label holds, but its score depends on the random seed.`;
+  return `VGGish peak ${t.vggish.peak.toFixed(3)} at ${t.vggish.clock}. CLAP top label ${t.clap.score}.`;
+};
 ---
 
 <Layout title="1112 KING RD | FORENSIC AUDIO ANALYSIS">
-  <div class="hero">
-    <div class="hero-content">
-      <div class="timestamp">02:38:00 — 02:44:00 AM</div>
-      <h1 class="glitch" data-text="FORENSIC AUDIO ANALYSIS">FORENSIC AUDIO ANALYSIS</h1>
-      <h2 class="sub-glitch">1112 KING ROAD, MOSCOW, IDAHO</h2>
-      
+  <!-- 1. FACEPLATE / THESIS -->
+  <section class="hero panel screws">
+    <div class="hero-main">
+      <span class="eyebrow">1112 King Road, Moscow, Idaho</span>
+      <h1 class="h-display">FORENSIC AUDIO ANALYSIS</h1>
+      <div class="window screen"><span class="engrave">Analysed windows (five 2-minute clips)</span><span class="win-time">02:37:10 — 02:43:58 AM</span></div>
       <p class="thesis">
-        Audio recorded by the 1112 King Road lightbulb camera contains multiple <strong>high-salience acoustic events</strong> 
-        consistent with human distress vocalizations and physical impacts.
+        Five 2-minute clips from the 1112 King Road camera audio were run through open-source audio models.
+        Every number on this site was <strong>printed by that code</strong> and reproduced on <strong>{RUN_DATE}</strong>.
       </p>
-
       <p class="thesis-detail">
-        Three independent open-source models (VGGish, BEATs, and LAION-CLAP) converge on the same timestamps, 
-        identifying signatures of <span class="highlight">biological terror</span> and <span class="highlight">structural impact</span> 
-        that deviate significantly from background noise.
+        The two strongest results: the highest <span class="highlight">VGGish salience peak (0.835)</span> at 02:43:40.7 in the Distress #3 clip,
+        and in the Prime Suspect clip LAION-CLAP’s best text match, <span class="highlight">“panic screaming with high pitch” (0.602)</span>, at 02:42:39.5.
+        These are model similarity scores, not a verdict on what the sounds are. BEATs came out flat and does not separate the events.
       </p>
-
       <div class="cta-group">
-        <a href="/methodology" class="btn btn-primary">HOW WE KNOW (METHODOLOGY)</a>
-        <a href="/evidence" class="btn btn-secondary">SEE THE EVIDENCE</a>
+        <a href="/evidence" class="brass">▶ SEE THE EVIDENCE</a>
+        <a href="#provenance" class="key">METHOD &amp; PROVENANCE</a>
       </div>
     </div>
-  </div>
+    <aside class="hero-status screen" aria-label="Summary readout">
+      <span class="engrave">Bottom line · verified</span>
+      <div class="readouts stacked">
+        <div class="readout"><div class="num lit">0.835</div><div class="lbl">Top VGGish peak · Distress #3 · 02:43:40.7</div></div>
+        <div class="readout"><div class="num lit">0.602</div><div class="lbl">Top CLAP match · “panic screaming with high pitch” · Prime Suspect</div></div>
+        <div class="readout"><div class="num dimnum">flat</div><div class="lbl">BEATs · all spikes 0.312–0.318</div></div>
+      </div>
+    </aside>
+  </section>
 
-  <div class="features">
-    <div class="feature-card">
-      <h3>The Signal</h3>
-      <p>Analysis of 150+ acoustic events isolated <strong>12 high-confidence anomalies</strong> that align with the forensic timeline.</p>
+  <!-- 2. WHAT MATTERS MOST -->
+  <section class="section">
+    <div class="section-head">
+      <span class="lamp lamp--critical lamp--lg"></span>
+      <h2 class="h-section">What the models actually show</h2>
+      <span class="rule"></span>
+      <span class="engrave">ranked by reproduced output strength</span>
     </div>
-    <div class="feature-card">
-      <h3>The Biology</h3>
-      <p>Acoustic roughness analysis confirms modulation in the <strong>30-150Hz band</strong>, the unique signature of human screams.</p>
+
+    <!-- sequence strip: where the 5 event labels sit in the 7-minute window -->
+    <div class="strip screen" aria-label="Event label positions within 02:37–02:44">
+      <div class="strip-track">
+        {eventMarkers.map(m => {
+          const f = forSures.find(x => x.evidence_id === m.evidence_id);
+          return (
+            <a class="pin" href={`/evidence#${anchorOf(f)}`} style={`left:${m.relative_pct}%`} title={`${m.timestamp} — ${m.name}`}>
+              <span class={`lamp lamp--${levelOf(f)}`}></span>
+            </a>
+          );
+        })}
+      </div>
+      <div class="strip-axis"><span>02:37</span><span>02:38</span><span>02:39</span><span>02:40</span><span>02:41</span><span>02:42</span><span>02:43</span><span>02:44</span></div>
     </div>
-    <div class="feature-card">
-      <h3>The Consensus</h3>
-      <p>Multi-model triangulation reduces false positives. When <strong>3 different AIs agree</strong>, the probability of error drops near zero.</p>
+
+    <ol class="findings">
+      {ranked.map((f) => {
+        const lvl = levelOf(f); const t = triFor(f.evidence_id);
+        return (
+          <li class={`finding panel sig-${lvl} finding--${lvl}`}>
+            <span class={`lamp lamp--${lvl} ${lvl === 'critical' ? 'lamp--xl' : 'lamp--lg'}`} aria-hidden="true"></span>
+            <div class="f-body">
+              <div class="f-top"><Lamp level={lvl} size="sm" /><span class="f-clock">label {t.label} AM · clip {t.clip.start}–{t.clip.end}</span></div>
+              <h3 class="f-name">{f.evidence_name}</h3>
+              <p class="f-verdict">{headline(t)}</p>
+              <p class="f-desc">{t.caveat}</p>
+              <div class="f-scores">
+                <span>VGGish <b>{t.vggish.peak.toFixed(3)}</b> @ {t.vggish.clock}</span>
+                <span>CLAP <b>“{t.clap.label}” {t.clap.score}</b></span>
+                <span>BEATs <b>flat</b> ({t.beats.spikes} spikes, max {t.beats.max.toFixed(3)})</span>
+              </div>
+            </div>
+            <a class="key f-go" href={`/evidence#${anchorOf(f)}`}>Listen ▸</a>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+
+  <!-- 3. HOW TO READ -->
+  <section class="section"><Legend /></section>
+
+  <!-- 4. METHOD & PROVENANCE -->
+  <section class="section"><MethodProvenance compact={true} /></section>
+
+  <!-- 4b. SUPPORTING -->
+  <section class="section">
+    <div class="section-head">
+      <span class="lamp lamp--support lamp--lg"></span>
+      <h2 class="h-section">Supporting measurements</h2>
+      <span class="rule"></span>
     </div>
-  </div>
+    <div class="grid-3">
+      <div class="panel support-card">
+        <span class="engrave">Events in the log</span>
+        <p>The early peak-detector pass logged {findings.length} events. Matthew picked <strong>{forSures.length}</strong> to analyse; the other {others.length} are listed on the Limitations page. That pass (process_2am.py) was not re-run.</p>
+      </div>
+      <div class="panel support-card">
+        <span class="engrave">Roughness (30–150 Hz)</span>
+        <p><code>targeted_analysis.py</code> printed roughness of <strong>19.99%</strong> (Distress #1), <strong>7.56%</strong> (Prime Suspect) and <strong>24.74%</strong> (Distress #2) on 1.5 s windows of the 20 s clips. There is no printed value for Impact or Distress #3.</p>
+      </div>
+      <div class="panel support-card">
+        <span class="engrave">Agreement between models</span>
+        <p>No script measures agreement between the models. VGGish and CLAP both peak between 02:42:29 and 02:42:46 in the overlapping 0240 clips, but BEATs is flat, so there is <strong>no three-model convergence</strong> to report.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CAVEATS -->
+  <section class="section">
+    <div class="section-head">
+      <h2 class="h-section">Before you listen</h2>
+      <span class="rule"></span>
+      <a class="key" href="/limitations">All limitations &amp; {others.length} ruled-out events ▸</a>
+    </div>
+    <div class="grid-3">
+      <details class="drawer caveat-drawer">
+        <summary>01 // Signal-to-Noise Ratio (SNR)</summary>
+        <div class="drawer-body"><p>The source audio is from an outdoor security camera (1112 King Rd) located approximately 50 feet from the target residence. Wind noise, road traffic, and compression artifacts significantly degrade the signal. While high-energy events (screams) cut through, subtle details may be lost.</p></div>
+      </details>
+      <details class="drawer caveat-drawer">
+        <summary>02 // Citizen Science Scope</summary>
+        <div class="drawer-body"><p>This analysis utilizes peer-reviewed open-source models (VGGish, BEATs, CLAP) but has not been validated by a state forensic laboratory. It is a data-driven investigation intended to transparently present acoustic anomalies, not legal proof.</p></div>
+      </details>
+      <details class="drawer caveat-drawer">
+        <summary>03 // Timeline Discrepancy</summary>
+        <div class="drawer-body"><p>Our timestamps derive directly from the MP4 file metadata. There is a known ~30 second offset compared to some official police timelines. This may be due to clock drift or differences in reference points (e.g., "start of file" vs "wall clock time").</p></div>
+      </details>
+    </div>
+  </section>
+
+  <!-- 6. METHOD TEASER -->
+  <section class="section">
+    <div class="section-head"><h2 class="h-section dim-h">Go deeper</h2><span class="rule"></span></div>
+    <div class="deeper">
+      <a class="key" href="/triangulation">Triangulation matrix</a>
+      <a class="key" href="/methodology">Methodology</a>
+      <a class="key" href="/research">Research papers</a>
+      <a class="key" href="/scripts">Scripts &amp; downloads</a>
+      <a class="key" href="/contact">Contact</a>
+    </div>
+  </section>
 </Layout>
 
 <style>
-  .hero {
-    min-height: 70vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    background: radial-gradient(circle at center, rgba(255,62,62,0.1) 0%, transparent 70%);
-    padding: 20px;
-  }
+  .hero { display: grid; grid-template-columns: 1.6fr 1fr; gap: 26px; padding: 40px 34px 34px; }
+  .hero .eyebrow { display: block; margin-bottom: 12px; }
+  .window { display: inline-flex; flex-direction: column; gap: 2px; margin: 18px 0 20px; padding: 10px 16px; }
+  .win-time { font-family: var(--mono); font-size: clamp(1rem, 2.2vw, 1.25rem); letter-spacing: .14em; color: #f3ecdc; }
+  .thesis { font-size: clamp(1.1rem, 2.1vw, 1.4rem); line-height: 1.5; margin: 0 0 14px; color: #fff8ea; }
+  .thesis-detail { color: var(--text-2); margin: 0 0 26px; max-width: 680px; }
+  .highlight { color: #fff3dc; font-weight: 700; border-bottom: 2px solid rgba(255,160,42,.45); }
+  .cta-group { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-status { display: flex; flex-direction: column; gap: 14px; padding: 22px; align-self: stretch; justify-content: center; }
+  .readouts.stacked { grid-template-columns: 1fr; gap: 18px; }
+  .dimnum { color: var(--text-2) !important; }
+  .of { font-size: .5em; color: var(--text-dim); margin-left: 4px; }
 
-  .hero-content {
-    max-width: 900px;
-  }
+  .strip { padding: 22px 26px 10px; margin-bottom: 18px; }
+  .strip-track { position: relative; height: 34px; background: linear-gradient(transparent 16px, #2a2722 16px 18px, transparent 18px); }
+  .pin { position: absolute; top: 6px; transform: translateX(-50%); }
+  .strip-axis { display: flex; justify-content: space-between; font-family: var(--mono); font-size: .62rem; color: var(--text-dim); margin-top: 4px; }
 
-  .timestamp {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--accent-red);
-    font-size: 1.2rem;
-    letter-spacing: 4px;
-    margin-bottom: 20px;
-    border: 1px solid var(--accent-red);
-    display: inline-block;
-    padding: 8px 16px;
-    background: rgba(0,0,0,0.5);
-  }
+  .findings { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+  .finding { display: grid; grid-template-columns: 56px 1fr auto; align-items: center; gap: 18px; padding: 20px 22px; margin: 0 !important; }
+  .finding > .lamp { justify-self: center; }
+  .finding--high { padding: 16px 22px; }
+  .f-top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .f-clock { font-family: var(--mono); font-size: .78rem; color: var(--text-2); }
+  .f-name { font-size: 1.25rem; margin-top: 6px; }
+  .finding--critical .f-name { font-size: 1.5rem; }
+  .f-verdict { margin: 4px 0 0; font-weight: 700; color: #fff1d6; }
+  .finding--critical .f-verdict { color: var(--amber-hot); text-shadow: 0 0 14px rgba(255,160,42,.35); font-size: 1.1rem; }
+  .f-desc { margin: 6px 0 0; color: var(--text-2); font-size: .92rem; }
+  .finding--high .f-desc { font-size: .88rem; }
+  .f-scores { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+  .f-scores span { font-family: var(--mono); font-size: .7rem; color: var(--text-dim); background: #12100d; padding: 4px 9px; border-radius: 6px; box-shadow: inset 0 1px 3px rgba(0,0,0,.8); }
+  .f-scores b { color: #efe6d2; font-weight: 700; }
 
-  h1 {
-    font-size: 4.5rem;
-    margin: 0;
-    line-height: 1;
-    margin-bottom: 10px;
-  }
+  .support-card { padding: 22px; }
+  .support-card p { margin: 8px 0 0; color: var(--text-2); }
+  .pend-line { font-size: .82rem; }
+  .caveat-drawer > summary { color: var(--caveat); }
+  .caveat-drawer p { margin: 0; color: var(--text-2); font-size: .93rem; }
+  .grid-3 > details.drawer + details.drawer { margin-top: 0; }
+  .deeper { display: flex; gap: 10px; flex-wrap: wrap; }
+  .dim-h { color: var(--text-2); }
 
-  .sub-glitch {
-    font-size: 1.5rem;
-    color: var(--text-dim);
-    margin: 0 0 40px 0;
-    font-family: 'JetBrains Mono', monospace;
-    letter-spacing: 2px;
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 34px 20px 22px; }
+    .readouts.stacked { grid-template-columns: repeat(3, 1fr); }
   }
-
-  .thesis {
-    font-size: 1.5rem;
-    line-height: 1.6;
-    margin-bottom: 20px;
-    color: #fff;
-  }
-
-  .thesis-detail {
-    font-size: 1.1rem;
-    color: var(--text-dim);
-    max-width: 700px;
-    margin: 0 auto 50px auto;
-    line-height: 1.6;
-  }
-
-  .highlight {
-    color: var(--accent-cyan);
-    font-weight: bold;
-  }
-
-  .cta-group {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-  }
-
-  .btn {
-    padding: 15px 30px;
-    text-decoration: none;
-    font-family: 'JetBrains Mono', monospace;
-    font-weight: bold;
-    font-size: 1rem;
-    transition: all 0.2s;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  .btn-primary {
-    background: var(--accent-cyan);
-    color: #000;
-    border: 1px solid var(--accent-cyan);
-  }
-  .btn-primary:hover {
-    background: transparent;
-    color: var(--accent-cyan);
-  }
-
-  .btn-secondary {
-    background: transparent;
-    color: var(--accent-red);
-    border: 1px solid var(--accent-red);
-  }
-  .btn-secondary:hover {
-    background: var(--accent-red);
-    color: #000;
-  }
-
-  .features {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 30px;
-    max-width: 1100px;
-    margin: 0 auto 80px auto;
-    padding: 0 20px;
-  }
-
-  .feature-card {
-    background: rgba(20,20,20,0.8);
-    border: 1px solid var(--border);
-    padding: 30px;
-    text-align: center;
-    backdrop-filter: blur(10px);
-  }
-
-  .feature-card h3 {
-    color: #fff;
-    font-family: 'JetBrains Mono', monospace;
-    margin-top: 0;
-    font-size: 1.2rem;
-  }
-
-  .feature-card p {
-    color: var(--text-dim);
-    line-height: 1.6;
-    font-size: 0.95rem;
-    margin-bottom: 0;
-  }
-
-  @media (max-width: 768px) {
-    h1 { font-size: 2.5rem; }
-    .features { grid-template-columns: 1fr; }
-    .cta-group { flex-direction: column; }
+  @media (max-width: 640px) {
+    .readouts.stacked { grid-template-columns: 1fr; gap: 12px; }
+    .finding { grid-template-columns: 1fr; gap: 10px; padding: 18px; }
+    .finding > .lamp { display: none; }
+    .f-go { justify-self: start; }
+    .strip { padding: 18px 16px 8px; }
+    .strip-axis span:nth-child(even) { visibility: hidden; }
+    .pin .lamp { --size: 9px; box-shadow: 0 0 0 2px #0b0a08; }
+    .pin .lamp--critical { box-shadow: 0 0 0 2px #0b0a08, 0 0 8px 2px rgba(255,160,42,.8); }
   }
 </style>

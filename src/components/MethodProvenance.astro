@@ -1,0 +1,54 @@
+---
+// "Method & provenance" block, shared by Home (compact) and Methodology (full).
+import { triangulationData } from '../lib/significance.js';
+const { compact = false } = Astro.props;
+---
+<section class={`mp panel screws ${compact ? 'mp--compact' : ''}`} id="provenance">
+  <div class="section-head"><span class="lamp lamp--support lamp--lg"></span><h2 class="h-section">Method &amp; provenance</h2><span class="rule"></span><span class="engrave">reproduced 2026-11-28</span></div>
+  <div class="mp-grid">
+    <dl class="screen mp-dl">
+      <dt>Source audio</dt><dd>Camera MP4s <code>0235.mp4</code> (starts 02:35:00) and <code>0240.mp4</code> (starts 02:40:00). Audio track: AAC, <b>8 kHz, mono</b>, ~27–28 kb/s.</dd>
+      <dt>Model input</dt><dd>Five <b>120 s WAV cuts, 44.1 kHz mono 16-bit</b>, each starting 60 s before its event label: <code>ffmpeg -ss N -t 120 -vn -acodec pcm_s16le -ar 44100 -ac 1</code>. <b>No enhancement</b>: no gain, normalising, filtering or noise reduction. Each model resamples in code (VGGish/BEATs → 16 kHz, CLAP → 48 kHz).</dd>
+      <dt>Compute</dt><dd>Google Colab, NVIDIA T4. The original March 2026 notebook cells, unchanged except for a fixed random seed on CLAP.</dd>
+      <dt>Models</dt><dd>VGGish (TF-Hub <code>google/vggish/1</code>) · BEATs (<code>BEATs_iter3_plus_AS2M</code>) · LAION-CLAP (<code>laion/clap-htsat-unfused</code>).</dd>
+      <dt>Metric</dt><dd>VGGish/BEATs: mean |embedding| per frame. Peak = highest frame; spikes = frames above mean + 1.8σ. CLAP: cosine similarity between the audio and each text query.</dd>
+      <dt>Reproduced</dt><dd>2026-11-28. The rerun printed the original VGGish peaks to the decimal (77.76 s / 0.647, 116.16 s / 0.631, 102.72 s / 0.835), so the inputs match the originals. Raw logs: <a href="/verified/A_vggish_meanabs.txt">VGGish</a> · <a href="/verified/B_beats.txt">BEATs</a> · <a href="/verified/C4_PS.txt">CLAP PS</a> · <a href="/verified/C3_D2.txt">CLAP D2</a> · <a href="/verified/C3_IMP.txt">CLAP Impact</a> · <a href="/verified/C3_D3.txt">CLAP D3</a> · <a href="/verified/C2_D1.txt">CLAP D1 chunks</a> · <a href="/verified/C_seed0.txt">D1 seeds 0</a>–<a href="/verified/C_seed4.txt">4</a> · <a href="/verified/beats_auto_spikes.csv">BEATs CSV</a></dd>
+    </dl>
+    <div class="caveat mp-lim">
+      <h3>Limitations</h3>
+      <ul>
+        <li><b>BEATs is flat.</b> Every spike on every clip is 0.312–0.318, so BEATs does not tell the events apart.</li>
+        <li><b>CLAP seed variance.</b> CLAP crops anything over 10 s to a random 10 s window. Distress #1’s whole-clip score moves between 0.26 and 0.38 with the seed. The 15 s chunk scores hear a random 10 s of each chunk. Prime Suspect’s 5 s windows have no crop.</li>
+        <li><b>Levels differ.</b> Distress #1 is ~18 dB quieter than the other four, so activation values are not comparable across clips.</li>
+        <li><b>8 kHz source.</b> There is no sound above 4 kHz in any input; upsampling adds none back.</li>
+        <li><b>Overlapping clips.</b> The four 0240 clips share most of their audio. Impact’s and Distress #3’s VGGish peaks are the same moment (02:43:40), and the CLAP peaks for Prime Suspect, Distress #2, Impact and Distress #3 all fall within 02:42:37–02:42:46.</li>
+        <li>These are model outputs, not a forensic lab finding and not a verdict on what the sounds are.</li>
+      </ul>
+    </div>
+  </div>
+  {!compact && (
+    <div class="screen table-wrap mp-windows">
+      <table class="data">
+        <thead><tr><th>Clip</th><th>Source + offset</th><th>Window (clock)</th><th>Label</th></tr></thead>
+        <tbody>
+          {triangulationData.map(t => (<tr><td>{t.name}</td><td><code>{t.clip.mp4}</code> +{t.clip.offset} s</td><td>{t.clip.start}–{t.clip.end}</td><td>{t.label} (60 s in)</td></tr>))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</section>
+<style>
+  .mp { padding: 26px 26px 22px; }
+  .mp-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; }
+  .mp-dl { display: grid; grid-template-columns: 120px 1fr; gap: 10px 16px; margin: 0; padding: 16px 18px; }
+  .mp-dl dt { font-family: var(--mono); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); padding-top: 3px; }
+  .mp-dl dd { margin: 0; color: var(--text-2); font-size: .9rem; }
+  .mp-dl b { color: #f3ecdc; }
+  .mp-dl a { color: #ffcf7a; }
+  .mp-dl code, .mp-windows code { font-size: .78rem; }
+  .mp-lim h3 { margin: 0 0 8px; }
+  .mp-lim ul { margin: 0; padding-left: 18px; display: grid; gap: 8px; font-size: .88rem; color: var(--text-2); }
+  .mp-windows { margin-top: 16px; overflow-x: auto; }
+  @media (max-width: 900px) { .mp-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .mp-dl { grid-template-columns: 1fr; gap: 2px; } .mp-dl dd { margin-bottom: 10px; } .mp { padding: 22px 16px; } }
+</style>

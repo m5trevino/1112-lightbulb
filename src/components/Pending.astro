@@ -1,0 +1,10 @@
+---
+// small honest-labeling tag used wherever a figure is not yet backed by saved model output
+const { text = 'Pending re-analysis', title = '' } = Astro.props;
+---
+<span class="pending" title={title}>{text}</span>
+<style>
+  .pending { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: .6rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
+    color: #d9c69e; padding: 3px 8px; border-radius: 6px; border: 1px dashed #6b5d40; background: rgba(201,180,140,.06); white-space: nowrap; vertical-align: middle; }
+  .pending::before { content: "◌"; }
+</style>

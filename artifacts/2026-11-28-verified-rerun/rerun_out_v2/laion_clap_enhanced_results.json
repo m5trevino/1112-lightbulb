@@ -1,0 +1,3153 @@
+{
+  "model": "laion/clap-htsat-unfused",
+  "audio_file": "/content/drive/MyDrive/1112-king/orig_2MIN/Prime_Suspect_024212_2MIN.wav",
+  "duration_seconds": 120.00002083333334,
+  "analysis_parameters": {
+    "chunk_duration": 5.0,
+    "hop_duration": 1.0,
+    "total_chunks": 117,
+    "num_queries": 41
+  },
+  "queries": [
+    "quiet background night sounds with distant faint voices",
+    "people talking normally in conversational tones",
+    "two people having a conversation",
+    "male voice speaking calmly",
+    "female voice talking normally",
+    "angry or arguing voices in conversation",
+    "faint yelling or raised voices in distance",
+    "man crying and pleading with emotional distress",
+    "male voice expressing pain or begging",
+    "man yelling in agony or severe pain",
+    "loud male voice saying fuck you aggressively",
+    "woman talking loudly or shouting",
+    "loud sudden bang impact or thud sound",
+    "physical impact crash or door slamming",
+    "man saying fuck him up in threatening tone",
+    "woman screaming and crying in terror",
+    "female screaming loudly in fear",
+    "woman crying then suddenly stopping",
+    "two men yelling loudly at the same time",
+    "man laughing while woman yells wooo wooo",
+    "group of men cheering and making noise",
+    "multiple males acting rowdy and shouting",
+    "man yelling move for xana repeatedly",
+    "male voice chanting move for xana",
+    "loud male voices talking over each other",
+    "man yelling stop stop stop urgently",
+    "male voice shouting stop repeatedly",
+    "people talking back and forth rapidly",
+    "faint female voice in background barely audible",
+    "guys yelling loudly over each other",
+    "woman yelling loud and clear",
+    "one deep male voice and one high male voice talking",
+    "multiple men talking and yelling simultaneously",
+    "intense loud arguing and confrontation",
+    "human screaming in terror or extreme fear",
+    "biological distress vocalization",
+    "panic screaming with high pitch",
+    "mechanical impact or structural bang",
+    "loud chaotic group of people yelling",
+    "overall chaotic distressed human voices",
+    "quiet normal background or silence"
+  ],
+  "timeline_results": [
+    {
+      "timestamp": 2.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.20813840627670288
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.1250612437725067
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.11678799986839294
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.09141676127910614
+        },
+        {
+          "query": "male voice chanting move for xana",
+          "similarity": 0.06382758915424347
+        }
+      ]
+    },
+    {
+      "timestamp": 3.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.17066746950149536
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.14424201846122742
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.13330720365047455
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.06961755454540253
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.06291784346103668
+        }
+      ]
+    },
+    {
+      "timestamp": 4.5,
+      "top_matches": [
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.11400270462036133
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.10704933851957321
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.1007096990942955
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.08301324397325516
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.07778190821409225
+        }
+      ]
+    },
+    {
+      "timestamp": 5.5,
+      "top_matches": [
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.09548932313919067
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.08794155716896057
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.0708073303103447
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.06397682428359985
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.06210814416408539
+        }
+      ]
+    },
+    {
+      "timestamp": 6.5,
+      "top_matches": [
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.09440433979034424
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.08506210893392563
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.08221553266048431
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.0779602974653244
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.05931726470589638
+        }
+      ]
+    },
+    {
+      "timestamp": 7.5,
+      "top_matches": [
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.09883815050125122
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.07808025181293488
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.06245722994208336
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.061246924102306366
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.04632947966456413
+        }
+      ]
+    },
+    {
+      "timestamp": 8.5,
+      "top_matches": [
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.08312516659498215
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.055772144347429276
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.05275408923625946
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.036744482815265656
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.034142009913921356
+        }
+      ]
+    },
+    {
+      "timestamp": 9.5,
+      "top_matches": [
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.07609522342681885
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.073818638920784
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.055614590644836426
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.04726746305823326
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.03735150396823883
+        }
+      ]
+    },
+    {
+      "timestamp": 10.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.08506888151168823
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.07913788408041
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.07775183022022247
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.07430227100849152
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.06974878907203674
+        }
+      ]
+    },
+    {
+      "timestamp": 11.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.105990469455719
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.07302151620388031
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.06290319561958313
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.06043986603617668
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.022024482488632202
+        }
+      ]
+    },
+    {
+      "timestamp": 12.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.1013280525803566
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.08069825172424316
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.07509210705757141
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.07490850985050201
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.0632319301366806
+        }
+      ]
+    },
+    {
+      "timestamp": 13.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.14974170923233032
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.14163164794445038
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.12454840540885925
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.11979265511035919
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.09669722616672516
+        }
+      ]
+    },
+    {
+      "timestamp": 14.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.1179855614900589
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.10215075314044952
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.10136689245700836
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.09572914242744446
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.08536220341920853
+        }
+      ]
+    },
+    {
+      "timestamp": 15.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.12858152389526367
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.12299405783414841
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.11859254539012909
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.10463078320026398
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.07551982998847961
+        }
+      ]
+    },
+    {
+      "timestamp": 16.5,
+      "top_matches": [
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.13074862957000732
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.12008939683437347
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.09842085838317871
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.08757291734218597
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.06412847340106964
+        }
+      ]
+    },
+    {
+      "timestamp": 17.5,
+      "top_matches": [
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.2019726186990738
+        },
+        {
+          "query": "one deep male voice and one high male voice talking",
+          "similarity": 0.1736977994441986
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.16017812490463257
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.15833353996276855
+        },
+        {
+          "query": "woman crying then suddenly stopping",
+          "similarity": 0.14855387806892395
+        }
+      ]
+    },
+    {
+      "timestamp": 18.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.13542991876602173
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.13471698760986328
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.12122061848640442
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.11417481303215027
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.1107642650604248
+        }
+      ]
+    },
+    {
+      "timestamp": 19.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.18156522512435913
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.15745171904563904
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.1411305069923401
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.12191793322563171
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.11879320442676544
+        }
+      ]
+    },
+    {
+      "timestamp": 20.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.18549416959285736
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.1434621810913086
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.1353449821472168
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.13139095902442932
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.12554436922073364
+        }
+      ]
+    },
+    {
+      "timestamp": 21.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.20322035253047943
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.1648506224155426
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.1236286386847496
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.12201492488384247
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.09590037167072296
+        }
+      ]
+    },
+    {
+      "timestamp": 22.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.18857814371585846
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.14964967966079712
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.14011701941490173
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.1283661276102066
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.11215014010667801
+        }
+      ]
+    },
+    {
+      "timestamp": 23.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.17189884185791016
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.1634211540222168
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.11139719933271408
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.0979110524058342
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.07691527903079987
+        }
+      ]
+    },
+    {
+      "timestamp": 24.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.177566260099411
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.16786564886569977
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.1130448430776596
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.10552608966827393
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.10551723837852478
+        }
+      ]
+    },
+    {
+      "timestamp": 25.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.15736964344978333
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.11924529075622559
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.11488960683345795
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.09922019392251968
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.0690595805644989
+        }
+      ]
+    },
+    {
+      "timestamp": 26.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.18973399698734283
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.18299636244773865
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.13577409088611603
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.12977978587150574
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.11869177222251892
+        }
+      ]
+    },
+    {
+      "timestamp": 27.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.17839094996452332
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.17439007759094238
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.10054825246334076
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.0906248688697815
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.07809057831764221
+        }
+      ]
+    },
+    {
+      "timestamp": 28.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.193374902009964
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.1701941192150116
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.12841613590717316
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.10196879506111145
+        },
+        {
+          "query": "woman crying then suddenly stopping",
+          "similarity": 0.10174794495105743
+        }
+      ]
+    },
+    {
+      "timestamp": 29.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.19563227891921997
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.15995383262634277
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.130642369389534
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.12412188947200775
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.1224832832813263
+        }
+      ]
+    },
+    {
+      "timestamp": 30.5,
+      "top_matches": [
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.1371772587299347
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.13546888530254364
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.11170101165771484
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.09705830365419388
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.09667076915502548
+        }
+      ]
+    },
+    {
+      "timestamp": 31.5,
+      "top_matches": [
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.12328232824802399
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.11426620185375214
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.1113511174917221
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.1054667979478836
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.08547627180814743
+        }
+      ]
+    },
+    {
+      "timestamp": 32.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.21783599257469177
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.1813950389623642
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.15144453942775726
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.1290857046842575
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.10339929908514023
+        }
+      ]
+    },
+    {
+      "timestamp": 33.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.13017386198043823
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.10375882685184479
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.08671791106462479
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.06732971221208572
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.0598180815577507
+        }
+      ]
+    },
+    {
+      "timestamp": 34.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.17473888397216797
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.15034222602844238
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.11595524847507477
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.11090108752250671
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.08363427221775055
+        }
+      ]
+    },
+    {
+      "timestamp": 35.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.16585829854011536
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.10882525891065598
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.09072376787662506
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.09006404131650925
+        },
+        {
+          "query": "mechanical impact or structural bang",
+          "similarity": 0.08942389488220215
+        }
+      ]
+    },
+    {
+      "timestamp": 36.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.168587788939476
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.14015497267246246
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.13544835150241852
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.10405026376247406
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.09257671982049942
+        }
+      ]
+    },
+    {
+      "timestamp": 37.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.16216807067394257
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.1293136477470398
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.10340529680252075
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.0764014944434166
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.06632556021213531
+        }
+      ]
+    },
+    {
+      "timestamp": 38.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.16519474983215332
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.14433546364307404
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.1094793975353241
+        },
+        {
+          "query": "one deep male voice and one high male voice talking",
+          "similarity": 0.09774686396121979
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.09590893983840942
+        }
+      ]
+    },
+    {
+      "timestamp": 39.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.16502845287322998
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.14068099856376648
+        },
+        {
+          "query": "two people having a conversation",
+          "similarity": 0.13093237578868866
+        },
+        {
+          "query": "male voice speaking calmly",
+          "similarity": 0.09738241881132126
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.08553622663021088
+        }
+      ]
+    },
+    {
+      "timestamp": 40.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.05112824589014053
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.0440559946000576
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.04091709107160568
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.032561756670475006
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.02255653217434883
+        }
+      ]
+    },
+    {
+      "timestamp": 41.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.06372645497322083
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.05303051322698593
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.0478818379342556
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.029316391795873642
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.02538532391190529
+        }
+      ]
+    },
+    {
+      "timestamp": 42.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.08832105994224548
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.060026615858078
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.0444595068693161
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.03666849434375763
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.00820990465581417
+        }
+      ]
+    },
+    {
+      "timestamp": 43.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.09672956168651581
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.0427185483276844
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.02706027962267399
+        },
+        {
+          "query": "mechanical impact or structural bang",
+          "similarity": 0.02598511055111885
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.01880144141614437
+        }
+      ]
+    },
+    {
+      "timestamp": 44.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.1531105488538742
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.10780523717403412
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.06115506589412689
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.047022320330142975
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.03970269113779068
+        }
+      ]
+    },
+    {
+      "timestamp": 45.5,
+      "top_matches": [
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.09461010247468948
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.08333820104598999
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.07925216108560562
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.0696500614285469
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.05975990369915962
+        }
+      ]
+    },
+    {
+      "timestamp": 46.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.16610601544380188
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.11348696053028107
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.09166941046714783
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.07992759346961975
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.05886434018611908
+        }
+      ]
+    },
+    {
+      "timestamp": 47.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.1444397270679474
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.13590595126152039
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.10746774822473526
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.10119016468524933
+        },
+        {
+          "query": "woman crying then suddenly stopping",
+          "similarity": 0.08608228713274002
+        }
+      ]
+    },
+    {
+      "timestamp": 48.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.19647721946239471
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.18414930999279022
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.1337873935699463
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.12586379051208496
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.12117208540439606
+        }
+      ]
+    },
+    {
+      "timestamp": 49.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.16718503832817078
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.13262514770030975
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.10539154708385468
+        },
+        {
+          "query": "woman crying then suddenly stopping",
+          "similarity": 0.09858874976634979
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.090814508497715
+        }
+      ]
+    },
+    {
+      "timestamp": 50.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.1692093312740326
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.13974036276340485
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.11238114535808563
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.10345647484064102
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.0933799296617508
+        }
+      ]
+    },
+    {
+      "timestamp": 51.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.16023245453834534
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.13711859285831451
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.11434181779623032
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.11070787161588669
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.09185124188661575
+        }
+      ]
+    },
+    {
+      "timestamp": 52.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.2110704481601715
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.1788545548915863
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.14758256077766418
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.13718903064727783
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.13169550895690918
+        }
+      ]
+    },
+    {
+      "timestamp": 53.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.18899504840373993
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.17418310046195984
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.16281235218048096
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.1509232074022293
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.12123004347085953
+        }
+      ]
+    },
+    {
+      "timestamp": 54.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.20711791515350342
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.1447296291589737
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.14080780744552612
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.13110901415348053
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.12563712894916534
+        }
+      ]
+    },
+    {
+      "timestamp": 55.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.15945331752300262
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.15600767731666565
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.09837324172258377
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.08883794397115707
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.08120986819267273
+        }
+      ]
+    },
+    {
+      "timestamp": 56.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.15735335648059845
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.11768624931573868
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.111161008477211
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.0994255542755127
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.0932556688785553
+        }
+      ]
+    },
+    {
+      "timestamp": 57.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.1880178451538086
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.13019105792045593
+        },
+        {
+          "query": "mechanical impact or structural bang",
+          "similarity": 0.1261475682258606
+        },
+        {
+          "query": "woman crying then suddenly stopping",
+          "similarity": 0.12014925479888916
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.11824175715446472
+        }
+      ]
+    },
+    {
+      "timestamp": 58.5,
+      "top_matches": [
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.20851612091064453
+        },
+        {
+          "query": "mechanical impact or structural bang",
+          "similarity": 0.18930841982364655
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.17692561447620392
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.14395558834075928
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.12045316398143768
+        }
+      ]
+    },
+    {
+      "timestamp": 59.5,
+      "top_matches": [
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.29429787397384644
+        },
+        {
+          "query": "mechanical impact or structural bang",
+          "similarity": 0.2485964298248291
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.19752278923988342
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.1905083954334259
+        },
+        {
+          "query": "woman crying then suddenly stopping",
+          "similarity": 0.1711263358592987
+        }
+      ]
+    },
+    {
+      "timestamp": 60.5,
+      "top_matches": [
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.34099096059799194
+        },
+        {
+          "query": "mechanical impact or structural bang",
+          "similarity": 0.30283674597740173
+        },
+        {
+          "query": "physical impact crash or door slamming",
+          "similarity": 0.2059783786535263
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.17706143856048584
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.15956330299377441
+        }
+      ]
+    },
+    {
+      "timestamp": 61.5,
+      "top_matches": [
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.2813633680343628
+        },
+        {
+          "query": "mechanical impact or structural bang",
+          "similarity": 0.2740837633609772
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.17283181846141815
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.14139777421951294
+        },
+        {
+          "query": "woman crying then suddenly stopping",
+          "similarity": 0.1367109715938568
+        }
+      ]
+    },
+    {
+      "timestamp": 62.5,
+      "top_matches": [
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.3331677317619324
+        },
+        {
+          "query": "mechanical impact or structural bang",
+          "similarity": 0.2735702395439148
+        },
+        {
+          "query": "physical impact crash or door slamming",
+          "similarity": 0.23003773391246796
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.18947617709636688
+        },
+        {
+          "query": "woman crying then suddenly stopping",
+          "similarity": 0.1611572653055191
+        }
+      ]
+    },
+    {
+      "timestamp": 63.5,
+      "top_matches": [
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.2995873689651489
+        },
+        {
+          "query": "mechanical impact or structural bang",
+          "similarity": 0.2551526427268982
+        },
+        {
+          "query": "physical impact crash or door slamming",
+          "similarity": 0.1655096709728241
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.13503289222717285
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.12848061323165894
+        }
+      ]
+    },
+    {
+      "timestamp": 64.5,
+      "top_matches": [
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.13503366708755493
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.11835379153490067
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.0969831645488739
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.09375321120023727
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.09047684818506241
+        }
+      ]
+    },
+    {
+      "timestamp": 65.5,
+      "top_matches": [
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.15790556371212006
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.1508198380470276
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.11684972792863846
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.1138756051659584
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.1125112920999527
+        }
+      ]
+    },
+    {
+      "timestamp": 66.5,
+      "top_matches": [
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.16007041931152344
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.14629198610782623
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.12862777709960938
+        },
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.11539396643638611
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.10832557827234268
+        }
+      ]
+    },
+    {
+      "timestamp": 67.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.22307464480400085
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.19531959295272827
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.1706995815038681
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.1576225906610489
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.14948239922523499
+        }
+      ]
+    },
+    {
+      "timestamp": 68.5,
+      "top_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.2185320258140564
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.177273228764534
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.16619311273097992
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.16204334795475006
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.15353511273860931
+        }
+      ]
+    },
+    {
+      "timestamp": 69.5,
+      "top_matches": [
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.1652892678976059
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.15974539518356323
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.13678354024887085
+        },
+        {
+          "query": "quiet background night sounds with distant faint voices",
+          "similarity": 0.13429121673107147
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.13400357961654663
+        }
+      ]
+    },
+    {
+      "timestamp": 70.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.19716382026672363
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.1651962399482727
+        },
+        {
+          "query": "one deep male voice and one high male voice talking",
+          "similarity": 0.09052516520023346
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.0816676914691925
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.0734616070985794
+        }
+      ]
+    },
+    {
+      "timestamp": 71.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.12861554324626923
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.11580008268356323
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.10485318303108215
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.08858747780323029
+        },
+        {
+          "query": "faint female voice in background barely audible",
+          "similarity": 0.07716086506843567
+        }
+      ]
+    },
+    {
+      "timestamp": 72.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.22734129428863525
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.1310238242149353
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.11801651865243912
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.1111014112830162
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.1075383797287941
+        }
+      ]
+    },
+    {
+      "timestamp": 73.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.21286392211914062
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.16314446926116943
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.1397991180419922
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.10686426609754562
+        },
+        {
+          "query": "one deep male voice and one high male voice talking",
+          "similarity": 0.10631011426448822
+        }
+      ]
+    },
+    {
+      "timestamp": 74.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.35704004764556885
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.3080469071865082
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.27581530809402466
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.27142488956451416
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.2551337480545044
+        }
+      ]
+    },
+    {
+      "timestamp": 75.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.3182159960269928
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.3103404641151428
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.2830461263656616
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.2565298080444336
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.22813300788402557
+        }
+      ]
+    },
+    {
+      "timestamp": 76.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.45700952410697937
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.3903616666793823
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.387728214263916
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.3599991798400879
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.34666740894317627
+        }
+      ]
+    },
+    {
+      "timestamp": 77.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.3670329749584198
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.31084251403808594
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.30692481994628906
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.28491702675819397
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.27637630701065063
+        }
+      ]
+    },
+    {
+      "timestamp": 78.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.28568601608276367
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.25502413511276245
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.24610847234725952
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.23679545521736145
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.22370857000350952
+        }
+      ]
+    },
+    {
+      "timestamp": 79.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.2784789204597473
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.25067955255508423
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.23760861158370972
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.2189110815525055
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.20509082078933716
+        }
+      ]
+    },
+    {
+      "timestamp": 80.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.40830400586128235
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.31937581300735474
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.3187059164047241
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.31244659423828125
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.30217593908309937
+        }
+      ]
+    },
+    {
+      "timestamp": 81.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.32896292209625244
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.2794465124607086
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.2762744128704071
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.25069665908813477
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.23710358142852783
+        }
+      ]
+    },
+    {
+      "timestamp": 82.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.3655494153499603
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.3224567174911499
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.30465513467788696
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.2691761255264282
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.2534964084625244
+        }
+      ]
+    },
+    {
+      "timestamp": 83.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.4786967635154724
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.4121389091014862
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.38556408882141113
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.3747188150882721
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.34980398416519165
+        }
+      ]
+    },
+    {
+      "timestamp": 84.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.47750595211982727
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.4079941213130951
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.4075479507446289
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.3827401399612427
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.34116774797439575
+        }
+      ]
+    },
+    {
+      "timestamp": 85.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.5253689289093018
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.4705491364002228
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.4450311064720154
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.4408501386642456
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.34678879380226135
+        }
+      ]
+    },
+    {
+      "timestamp": 86.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.5433111190795898
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.4754491150379181
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.4708724617958069
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.4704596996307373
+        },
+        {
+          "query": "woman yelling loud and clear",
+          "similarity": 0.3636610209941864
+        }
+      ]
+    },
+    {
+      "timestamp": 87.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.6016666293144226
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.5826020240783691
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.5699608325958252
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.5656340718269348
+        },
+        {
+          "query": "woman yelling loud and clear",
+          "similarity": 0.47170764207839966
+        }
+      ]
+    },
+    {
+      "timestamp": 88.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.5571435689926147
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.533586859703064
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.5258021354675293
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.4858173131942749
+        },
+        {
+          "query": "woman yelling loud and clear",
+          "similarity": 0.40964406728744507
+        }
+      ]
+    },
+    {
+      "timestamp": 89.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.5970637798309326
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.5402552485466003
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.5348677635192871
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.5192726254463196
+        },
+        {
+          "query": "man yelling in agony or severe pain",
+          "similarity": 0.4435591697692871
+        }
+      ]
+    },
+    {
+      "timestamp": 90.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.5028961896896362
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.4307524561882019
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.4224991798400879
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.42083099484443665
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.3582006096839905
+        }
+      ]
+    },
+    {
+      "timestamp": 91.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.5104817748069763
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.4539843499660492
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.44912955164909363
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.4449637830257416
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.3443374037742615
+        }
+      ]
+    },
+    {
+      "timestamp": 92.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.45485973358154297
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.3758382797241211
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.35968947410583496
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.35089898109436035
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.3199918270111084
+        }
+      ]
+    },
+    {
+      "timestamp": 93.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.32467371225357056
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.29516738653182983
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.2514229714870453
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.24548231065273285
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.23081251978874207
+        }
+      ]
+    },
+    {
+      "timestamp": 94.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.4632403254508972
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.3973459005355835
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.36651140451431274
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.36234617233276367
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.3447801470756531
+        }
+      ]
+    },
+    {
+      "timestamp": 95.5,
+      "top_matches": [
+        {
+          "query": "male voice chanting move for xana",
+          "similarity": 0.36702895164489746
+        },
+        {
+          "query": "two men yelling loudly at the same time",
+          "similarity": 0.3586694598197937
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.3293363153934479
+        },
+        {
+          "query": "man yelling move for xana repeatedly",
+          "similarity": 0.3083523213863373
+        },
+        {
+          "query": "male voice shouting stop repeatedly",
+          "similarity": 0.30804741382598877
+        }
+      ]
+    },
+    {
+      "timestamp": 96.5,
+      "top_matches": [
+        {
+          "query": "two men yelling loudly at the same time",
+          "similarity": 0.298353910446167
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.2677574157714844
+        },
+        {
+          "query": "male voice chanting move for xana",
+          "similarity": 0.25111985206604004
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.23551249504089355
+        },
+        {
+          "query": "multiple males acting rowdy and shouting",
+          "similarity": 0.22506296634674072
+        }
+      ]
+    },
+    {
+      "timestamp": 97.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.2607721984386444
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.23971515893936157
+        },
+        {
+          "query": "two men yelling loudly at the same time",
+          "similarity": 0.21496447920799255
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.19815856218338013
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.19272078573703766
+        }
+      ]
+    },
+    {
+      "timestamp": 98.5,
+      "top_matches": [
+        {
+          "query": "two men yelling loudly at the same time",
+          "similarity": 0.39689114689826965
+        },
+        {
+          "query": "multiple males acting rowdy and shouting",
+          "similarity": 0.3342639207839966
+        },
+        {
+          "query": "guys yelling loudly over each other",
+          "similarity": 0.33191388845443726
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.3113086521625519
+        },
+        {
+          "query": "male voice shouting stop repeatedly",
+          "similarity": 0.30778610706329346
+        }
+      ]
+    },
+    {
+      "timestamp": 99.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.19453181326389313
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.19191566109657288
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.1854187399148941
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.17777451872825623
+        },
+        {
+          "query": "group of men cheering and making noise",
+          "similarity": 0.17394259572029114
+        }
+      ]
+    },
+    {
+      "timestamp": 100.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.08899210393428802
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.05558784678578377
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.03909838944673538
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.03590349853038788
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.03139641135931015
+        }
+      ]
+    },
+    {
+      "timestamp": 101.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.18502989411354065
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.15304140746593475
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.12922140955924988
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.1282685250043869
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.10731114447116852
+        }
+      ]
+    },
+    {
+      "timestamp": 102.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.1637534499168396
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.08719344437122345
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.07494186609983444
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.051573801785707474
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.049666568636894226
+        }
+      ]
+    },
+    {
+      "timestamp": 103.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.19710539281368256
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.11247308552265167
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.10128112882375717
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.09891707450151443
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.0703965574502945
+        }
+      ]
+    },
+    {
+      "timestamp": 104.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.3050768971443176
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.2559194564819336
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.21785061061382294
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.18038171529769897
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.14581209421157837
+        }
+      ]
+    },
+    {
+      "timestamp": 105.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.3631210923194885
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.33906471729278564
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.31972891092300415
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.2694414258003235
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.24290533363819122
+        }
+      ]
+    },
+    {
+      "timestamp": 106.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.35030126571655273
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.3381746709346771
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.30365121364593506
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.26700833439826965
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.23367445170879364
+        }
+      ]
+    },
+    {
+      "timestamp": 107.5,
+      "top_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.365093469619751
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.3407597541809082
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.30805519223213196
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.2738535404205322
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.26676952838897705
+        }
+      ]
+    },
+    {
+      "timestamp": 108.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.36992835998535156
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.35479140281677246
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.3488350510597229
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.32216110825538635
+        },
+        {
+          "query": "female screaming loudly in fear",
+          "similarity": 0.2909659147262573
+        }
+      ]
+    },
+    {
+      "timestamp": 109.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.35919833183288574
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.34506896138191223
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.31841790676116943
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.314284086227417
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.31215694546699524
+        }
+      ]
+    },
+    {
+      "timestamp": 110.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.2565798759460449
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.2023414671421051
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.16846373677253723
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.13855554163455963
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.13714638352394104
+        }
+      ]
+    },
+    {
+      "timestamp": 111.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.09710804373025894
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.06383951008319855
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.06305819749832153
+        },
+        {
+          "query": "quiet normal background or silence",
+          "similarity": 0.03449241816997528
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.02169097028672695
+        }
+      ]
+    },
+    {
+      "timestamp": 112.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.13925141096115112
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.05721375346183777
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.05254252627491951
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.048073671758174896
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.046367306262254715
+        }
+      ]
+    },
+    {
+      "timestamp": 113.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.2137881964445114
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.16718360781669617
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.15462186932563782
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.09149380028247833
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.08768892288208008
+        }
+      ]
+    },
+    {
+      "timestamp": 114.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.2133256494998932
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.13694435358047485
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.10495858639478683
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.049166686832904816
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.047100406140089035
+        }
+      ]
+    },
+    {
+      "timestamp": 115.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.20168915390968323
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.10530789196491241
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.10360917448997498
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.04755880683660507
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.03949178755283356
+        }
+      ]
+    },
+    {
+      "timestamp": 116.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.27997100353240967
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.17400193214416504
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.16238456964492798
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.10188813507556915
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.09787540137767792
+        }
+      ]
+    },
+    {
+      "timestamp": 117.5,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.18338429927825928
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.11411000043153763
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.11220256984233856
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.04955672472715378
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.04361514002084732
+        }
+      ]
+    },
+    {
+      "timestamp": 118.00001041666667,
+      "top_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.21455572545528412
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.2128099799156189
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.177279531955719
+        },
+        {
+          "query": "woman screaming and crying in terror",
+          "similarity": 0.11723563820123672
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.08826136589050293
+        }
+      ]
+    }
+  ],
+  "key_events_validation": {
+    "40": {
+      "your_note": "Man crying/pleading",
+      "top_clap_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.16502845287322998
+        },
+        {
+          "query": "faint yelling or raised voices in distance",
+          "similarity": 0.14068099856376648
+        },
+        {
+          "query": "two people having a conversation",
+          "similarity": 0.13093237578868866
+        }
+      ]
+    },
+    "48": {
+      "your_note": "Man yells agony",
+      "top_clap_matches": [
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.1444397270679474
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.13590595126152039
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.10746774822473526
+        }
+      ]
+    },
+    "54": {
+      "your_note": "Says fuck you",
+      "top_clap_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.18899504840373993
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.17418310046195984
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.16281235218048096
+        }
+      ]
+    },
+    "60": {
+      "your_note": "LOUD BANG",
+      "top_clap_matches": [
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.29429787397384644
+        },
+        {
+          "query": "mechanical impact or structural bang",
+          "similarity": 0.2485964298248291
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.19752278923988342
+        }
+      ]
+    },
+    "62": {
+      "your_note": "Fuck him up",
+      "top_clap_matches": [
+        {
+          "query": "loud sudden bang impact or thud sound",
+          "similarity": 0.2813633680343628
+        },
+        {
+          "query": "mechanical impact or structural bang",
+          "similarity": 0.2740837633609772
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.17283181846141815
+        }
+      ]
+    },
+    "74": {
+      "your_note": "Woman screams",
+      "top_clap_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.21286392211914062
+        },
+        {
+          "query": "biological distress vocalization",
+          "similarity": 0.16314446926116943
+        },
+        {
+          "query": "man crying and pleading with emotional distress",
+          "similarity": 0.1397991180419922
+        }
+      ]
+    },
+    "79": {
+      "your_note": "Move for Xana",
+      "top_clap_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.28568601608276367
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.25502413511276245
+        },
+        {
+          "query": "man laughing while woman yells wooo wooo",
+          "similarity": 0.24610847234725952
+        }
+      ]
+    },
+    "96": {
+      "your_note": "Stop stop stop",
+      "top_clap_matches": [
+        {
+          "query": "male voice chanting move for xana",
+          "similarity": 0.36702895164489746
+        },
+        {
+          "query": "two men yelling loudly at the same time",
+          "similarity": 0.3586694598197937
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.3293363153934479
+        }
+      ]
+    },
+    "106": {
+      "your_note": "Woman yells LOUD",
+      "top_clap_matches": [
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.3631210923194885
+        },
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.33906471729278564
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.31972891092300415
+        }
+      ]
+    },
+    "108": {
+      "your_note": "Multiple men",
+      "top_clap_matches": [
+        {
+          "query": "panic screaming with high pitch",
+          "similarity": 0.365093469619751
+        },
+        {
+          "query": "human screaming in terror or extreme fear",
+          "similarity": 0.3407597541809082
+        },
+        {
+          "query": "overall chaotic distressed human voices",
+          "similarity": 0.30805519223213196
+        }
+      ]
+    }
+  }
+}

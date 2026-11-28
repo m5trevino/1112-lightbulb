@@ -1,54 +1,51 @@
 ---
 import timelineData from '../data/vggish_timeline_0237_0244.json';
 import eventMarkers from '../data/timeline_event_markers.json';
+import { triangulationData, tierOfTri } from '../lib/significance.js';
 
 // Calculate stats
 const maxActivation = Math.max(...timelineData.map(d => d.activation));
 const avgActivation = timelineData.reduce((a, b) => a + b.activation, 0) / timelineData.length;
 const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activation ? d : max, timelineData[0]);
+const criticalIds = triangulationData.filter(t => tierOfTri(t) === 'critical').map(t => t.evidence_id);
+const levelOfMarker = (m) => criticalIds.includes(m.evidence_id) ? 'critical' : 'high';
 ---
 
-<div class="timeline-section">
+<section class="timeline-section panel screws" id="sequence">
   <div class="timeline-header">
-    <h2 class="glitch" data-text="THE 2:42 AM SEQUENCE">THE 2:42 AM SEQUENCE</h2>
-    <p class="timeline-subtitle">
-      Continuous 7-Minute Forensic Analysis (02:37:00 - 02:44:00)<br>
+    <span class="engrave">Channel 01 · continuous recording</span>
+    <h2 class="h-section">THE 2:42 AM SEQUENCE</h2>
+    <p class="timeline-subtitle">Continuous 7-Minute Forensic Analysis (02:37:00 - 02:44:00)</p>
+    <div class="stats">
       <span class="stat">Peak: {peakDataPoint.timestamp} ({maxActivation.toFixed(3)})</span>
       <span class="stat">Avg: {avgActivation.toFixed(3)}</span>
       <span class="stat">{timelineData.length} Data Points</span>
-    </p>
+    </div>
   </div>
 
-  <!-- Main Chart Container -->
-  <div class="chart-wrapper">
-    <div class="y-axis-label">VGGish Activation</div>
+  <p class="coverage"><span class="cov-tag">◌ Data coverage</span> The continuous audio and VGGish data here cover only 02:37:00 to about 02:40:00 (187 VGGish points, last one at 02:39:58.6). This continuous trace is an original site file and was not part of the 2026-11-28 rerun. The 02:42 events come from separate 2-minute clips; their markers sit at the event label times (02:42:12 = 312 s, 02:42:30 = 330 s, 02:42:44 = 344 s, 02:42:58 = 358 s after 02:37:00), past the end of this audio.</p>
+
+  <div class="screen chart-wrapper">
+    <div class="y-axis-label engrave">VGGish Activation</div>
     <div class="chart-container" id="timeline-chart"></div>
     <div class="x-axis">
-      <span>02:37:00</span>
-      <span>02:38:00</span>
-      <span>02:39:00</span>
-      <span>02:40:00</span>
-      <span>02:41:00</span>
-      <span>02:42:00</span>
-      <span>02:43:00</span>
-      <span>02:44:00</span>
+      <span>02:37:00</span><span>02:38:00</span><span>02:39:00</span><span>02:40:00</span>
+      <span>02:41:00</span><span>02:42:00</span><span>02:43:00</span><span>02:44:00</span>
     </div>
   </div>
 
-  <!-- Audio Player -->
   <div class="timeline-player">
-    <button id="play-pause-btn" class="play-btn">▶ PLAY SEQUENCE</button>
-    <div class="time-display">
+    <button id="play-pause-btn" class="key play-btn-seq">▶ PLAY SEQUENCE</button>
+    <div class="time-display screen">
       <span id="current-time">02:37:00.000</span> / <span id="total-time">02:44:00.000</span>
     </div>
-    <input type="range" id="seek-slider" min="0" max="420" value="0" step="0.1" class="seek-slider">
+    <input type="range" id="seek-slider" min="0" max="420" value="0" step="0.1" class="seek-slider" aria-label="Seek" />
   </div>
 
-  <!-- Tooltip (positioned by JS) -->
   <div class="timeline-tooltip" id="tooltip" style="display: none;">
     <div class="tooltip-header">
       <span class="tooltip-time" id="tooltip-time">02:42:30.000</span>
-      <span class="tooltip-activation" id="tooltip-activation">0.76</span>
+      <span class="tooltip-activation" id="tooltip-activation">—</span>
     </div>
     <div class="tooltip-content" id="tooltip-content">
       <div class="tooltip-event" id="tooltip-event" style="display: none;">
@@ -61,27 +58,33 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
     </div>
   </div>
 
-  <!-- Event Legend -->
   <div class="event-legend">
+    <span class="engrave legend-hint">Jump to:</span>
     {eventMarkers.map(marker => (
-      <div class="legend-item" data-event-id={marker.id}>
-        <span class="legend-color" style={`background: ${marker.color}`}></span>
+      <button class="legend-item key" data-event-id={marker.id}>
+        <span class={`lamp lamp--sm lamp--${levelOfMarker(marker)}`}></span>
         <span class="legend-time">{marker.timestamp}</span>
         <span class="legend-name">{marker.name}</span>
-      </div>
+      </button>
     ))}
   </div>
-</div>
+</section>
 
-<script define:vars={{ timelineData, eventMarkers, maxActivation }}>
+<script define:vars={{ timelineData, eventMarkers, maxActivation, criticalIds }}>
   // Timeline configuration
-  const CHART_HEIGHT = 400;
+  const CHART_HEIGHT = window.innerWidth < 640 ? 260 : 380;
+  const CRITICAL_IDS = criticalIds;
+  const isCritical = (m) => CRITICAL_IDS.includes(m.evidence_id);
+  const levelColor = (m) => isCritical(m) ? '#ffc061' : '#d98a2b';
+  // stagger labels of the tightly packed 02:42 markers so they don't overlap
+  const labelRow = (m) => Math.max(0, eventMarkers.findIndex(x => x.id === m.id) - 1);
   const CHART_PADDING = { top: 20, right: 40, bottom: 40, left: 60 };
   const TOTAL_SECONDS = 420; // 7 minutes
   
   // DOM elements
   const chartContainer = document.getElementById('timeline-chart');
   const tooltip = document.getElementById('tooltip');
+  document.body.appendChild(tooltip); // position relative to the page, not the panel
   const playBtn = document.getElementById('play-pause-btn');
   const seekSlider = document.getElementById('seek-slider');
   const currentTimeEl = document.getElementById('current-time');
@@ -116,17 +119,21 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
     
     const stop1 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
     stop1.setAttribute('offset', '0%');
-    stop1.setAttribute('stop-color', '#00f0ff');
-    stop1.setAttribute('stop-opacity', '0.3');
+    stop1.setAttribute('stop-color', '#d9cfb8');
+    stop1.setAttribute('stop-opacity', '0.22');
     
     const stop2 = document.createElementNS('http://www.w3.org/2000/svg', 'stop');
     stop2.setAttribute('offset', '100%');
-    stop2.setAttribute('stop-color', '#00f0ff');
+    stop2.setAttribute('stop-color', '#d9cfb8');
     stop2.setAttribute('stop-opacity', '0');
     
     gradient.appendChild(stop1);
     gradient.appendChild(stop2);
     defs.appendChild(gradient);
+    const glow = document.createElementNS('http://www.w3.org/2000/svg', 'filter');
+    glow.setAttribute('id', 'glow');
+    glow.innerHTML = '<feGaussianBlur stdDeviation="2.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>';
+    defs.appendChild(glow);
     svg.appendChild(defs);
     
     // Create plot group
@@ -141,7 +148,7 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
       line.setAttribute('y1', 0);
       line.setAttribute('x2', x);
       line.setAttribute('y2', plotHeight);
-      line.setAttribute('stroke', '#1a1a1a');
+      line.setAttribute('stroke', '#24221e');
       line.setAttribute('stroke-width', '1');
       line.setAttribute('stroke-dasharray', '4');
       plotGroup.appendChild(line);
@@ -155,7 +162,7 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
       line.setAttribute('y1', y);
       line.setAttribute('x2', plotWidth);
       line.setAttribute('y2', y);
-      line.setAttribute('stroke', '#1a1a1a');
+      line.setAttribute('stroke', '#24221e');
       line.setAttribute('stroke-width', '0.5');
       plotGroup.appendChild(line);
     }
@@ -169,7 +176,8 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
     
     // Area under curve
     const areaPath = document.createElementNS('http://www.w3.org/2000/svg', 'polygon');
-    areaPath.setAttribute('points', `0,${plotHeight} ${points} ${plotWidth},${plotHeight}`);
+    const lastX = (timelineData[timelineData.length - 1].seconds_from_start / TOTAL_SECONDS) * plotWidth;
+    areaPath.setAttribute('points', `0,${plotHeight} ${points} ${lastX},${plotHeight}`);
     areaPath.setAttribute('fill', 'url(#area-gradient)');
     plotGroup.appendChild(areaPath);
     
@@ -177,8 +185,8 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
     const linePath = document.createElementNS('http://www.w3.org/2000/svg', 'polyline');
     linePath.setAttribute('points', points);
     linePath.setAttribute('fill', 'none');
-    linePath.setAttribute('stroke', '#00f0ff');
-    linePath.setAttribute('stroke-width', '2');
+    linePath.setAttribute('stroke', '#e6dcc6');
+    linePath.setAttribute('stroke-width', '1.6');
     linePath.setAttribute('stroke-linejoin', 'round');
     plotGroup.appendChild(linePath);
     
@@ -192,8 +200,9 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
       markerLine.setAttribute('y1', 0);
       markerLine.setAttribute('x2', x);
       markerLine.setAttribute('y2', plotHeight);
-      markerLine.setAttribute('stroke', marker.color);
-      markerLine.setAttribute('stroke-width', '2');
+      markerLine.setAttribute('stroke', levelColor(marker));
+      markerLine.setAttribute('stroke-width', isCritical(marker) ? '3' : '2');
+      if (isCritical(marker)) markerLine.setAttribute('filter', 'url(#glow)');
       markerLine.setAttribute('stroke-dasharray', '6,4');
       markerLine.setAttribute('opacity', '0.8');
       markerLine.classList.add('event-marker');
@@ -202,9 +211,12 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
       
       // Marker label
       const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-      text.setAttribute('x', x + 5);
-      text.setAttribute('y', 15);
-      text.setAttribute('fill', marker.color);
+      // markers in the right part of the chart get right-aligned labels so they stay inside the plot
+      const rightSide = marker.relative_seconds / TOTAL_SECONDS > 0.7;
+      text.setAttribute('x', rightSide ? x - 5 : x + 5);
+      if (rightSide) text.setAttribute('text-anchor', 'end');
+      text.setAttribute('y', 15 + (labelRow(marker) * 13));
+      text.setAttribute('fill', levelColor(marker));
       text.setAttribute('font-size', '10');
       text.setAttribute('font-family', 'JetBrains Mono, monospace');
       text.textContent = marker.name;
@@ -218,7 +230,7 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
     playhead.setAttribute('y1', 0);
     playhead.setAttribute('x2', 0);
     playhead.setAttribute('y2', plotHeight);
-    playhead.setAttribute('stroke', '#ff3e3e');
+    playhead.setAttribute('stroke', '#f1d58c');
     playhead.setAttribute('stroke-width', '2');
     playhead.style.display = 'none';
     plotGroup.appendChild(playhead);
@@ -233,7 +245,7 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
     // Mouse events
     overlay.addEventListener('mousemove', handleMouseMove);
     overlay.addEventListener('mouseleave', handleMouseLeave);
-    overlay.addEventListener('click', handleChartClick);
+    overlay.addEventListener('click', (e) => { handleChartClick(e); handleMouseMove(e); });
     
     plotGroup.appendChild(overlay);
     svg.appendChild(plotGroup);
@@ -301,11 +313,12 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
     }
     
     // Position tooltip
-    const tooltipX = e.pageX + 15;
+    tooltip.style.display = 'block';
+    const maxX = window.scrollX + document.documentElement.clientWidth - tooltip.offsetWidth - 8;
+    const tooltipX = Math.max(window.scrollX + 8, Math.min(e.pageX + 15, maxX));
     const tooltipY = e.pageY - 100;
     tooltip.style.left = `${tooltipX}px`;
     tooltip.style.top = `${tooltipY}px`;
-    tooltip.style.display = 'block';
   }
   
   // Handle mouse leave
@@ -363,12 +376,12 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
   playBtn.addEventListener('click', () => {
     if (isPlaying) {
       audio.pause();
-      playBtn.textContent = '▶ PLAY SEQUENCE';
+      playBtn.textContent = '▶ PLAY SEQUENCE'; playBtn.classList.remove('is-pressed');
       isPlaying = false;
       cancelAnimationFrame(animationFrameId);
     } else {
       audio.play();
-      playBtn.textContent = '⏸ PAUSE';
+      playBtn.textContent = '⏸ PAUSE'; playBtn.classList.add('is-pressed');
       isPlaying = true;
       animate();
     }
@@ -377,7 +390,7 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
   // Audio ended
   audio.addEventListener('ended', () => {
     isPlaying = false;
-    playBtn.textContent = '▶ PLAY SEQUENCE';
+    playBtn.textContent = '▶ PLAY SEQUENCE'; playBtn.classList.remove('is-pressed');
     cancelAnimationFrame(animationFrameId);
   });
   
@@ -411,241 +424,52 @@ const peakDataPoint = timelineData.reduce((max, d) => d.activation > max.activat
     createChart();
   });
 </script>
-
 <style>
-  .timeline-section {
-    background: var(--card-bg);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    margin: 60px 0;
-    padding: 40px;
-    position: relative;
-  }
-  
-  .timeline-header {
-    text-align: center;
-    margin-bottom: 30px;
-  }
-  
-  .timeline-header h2 {
-    font-size: 2.5rem;
-    margin: 0 0 10px 0;
-    color: #fff;
-  }
-  
-  .timeline-subtitle {
-    color: var(--text-dim);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.9rem;
-  }
-  
-  .timeline-subtitle .stat {
-    display: inline-block;
-    margin: 0 15px;
-    padding: 5px 15px;
-    background: rgba(0, 240, 255, 0.1);
-    border: 1px solid rgba(0, 240, 255, 0.2);
-    border-radius: 2px;
-    color: var(--accent-cyan);
-  }
-  
-  .chart-wrapper {
-    position: relative;
-    margin: 30px 0;
-  }
-  
-  .y-axis-label {
-    position: absolute;
-    left: -50px;
-    top: 50%;
-    transform: rotate(-90deg) translateX(50%);
-    transform-origin: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--text-dim);
-    letter-spacing: 2px;
-  }
-  
-  .chart-container {
-    height: 400px;
-    background: #000;
-    border: 1px solid #1a1a1a;
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  
-  .x-axis {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 40px 0 60px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--text-dim);
-  }
-  
-  .timeline-player {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    margin: 30px 0;
-    padding: 20px;
-    background: #0a0a0a;
-    border: 1px solid #1a1a1a;
-    border-radius: 4px;
-  }
-  
-  .play-btn {
-    background: transparent;
-    color: var(--accent-red);
-    border: 1px solid var(--accent-red);
-    padding: 10px 25px;
-    border-radius: 2px;
-    cursor: pointer;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    font-weight: bold;
-    transition: all 0.2s;
-  }
-  
-  .play-btn:hover {
-    background: var(--accent-red);
-    color: #000;
-  }
-  
-  .time-display {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.9rem;
-    color: var(--accent-cyan);
-    min-width: 200px;
-  }
-  
-  .seek-slider {
-    flex: 1;
-    height: 6px;
-    -webkit-appearance: none;
-    background: #1a1a1a;
-    border-radius: 3px;
-    outline: none;
-  }
-  
-  .seek-slider::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 16px;
-    height: 16px;
-    background: var(--accent-cyan);
-    border-radius: 50%;
-    cursor: pointer;
-  }
-  
-  .seek-slider::-moz-range-thumb {
-    width: 16px;
-    height: 16px;
-    background: var(--accent-cyan);
-    border-radius: 50%;
-    cursor: pointer;
-    border: none;
-  }
-  
+  .timeline-section { margin-bottom: 30px; padding-top: 30px; }
+  .timeline-header { margin-bottom: 16px; }
+  .timeline-header .h-section { margin-top: 6px; }
+  .timeline-subtitle { margin: 6px 0 10px; color: var(--text-2); font-family: var(--mono); font-size: .82rem; }
+  .stats { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stat { font-family: var(--mono); font-size: .72rem; color: var(--text-2); background: #12100d; padding: 4px 10px; border-radius: 6px; box-shadow: inset 0 1px 3px rgba(0,0,0,.8); }
+  .chart-wrapper { position: relative; padding: 14px 10px 8px; }
+  .coverage { margin: 0 0 12px; padding: 10px 14px; border-radius: 10px; border: 1px dashed #4d4330; color: var(--text-2); font-size: .86rem; }
+  .cov-tag { font-family: var(--mono); font-size: .62rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: #d9c69e; margin-right: 6px; }
+  .y-axis-label { position: absolute; left: 8px; top: 8px; font-size: .58rem; }
+  .chart-container { width: 100%; }
+  .x-axis { position: relative; height: 16px; font-family: var(--mono); font-size: .62rem; color: var(--text-dim); }
+  .x-axis span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+  .x-axis span:nth-child(1) { left: calc(60px + (100% - 100px) * 0/7); }
+  .x-axis span:nth-child(2) { left: calc(60px + (100% - 100px) * 1/7); }
+  .x-axis span:nth-child(3) { left: calc(60px + (100% - 100px) * 2/7); }
+  .x-axis span:nth-child(4) { left: calc(60px + (100% - 100px) * 3/7); }
+  .x-axis span:nth-child(5) { left: calc(60px + (100% - 100px) * 4/7); }
+  .x-axis span:nth-child(6) { left: calc(60px + (100% - 100px) * 5/7); }
+  .x-axis span:nth-child(7) { left: calc(60px + (100% - 100px) * 6/7); }
+  .x-axis span:nth-child(8) { left: calc(60px + (100% - 100px) * 7/7); }
+
+  .timeline-player { display: flex; align-items: center; gap: 14px; margin-top: 16px; flex-wrap: wrap; }
+  .time-display { padding: 8px 12px; font-family: var(--mono); font-size: .8rem; color: #efe6d2; }
+  .seek-slider { flex: 1; min-width: 180px; -webkit-appearance: none; appearance: none; height: 10px; border-radius: 5px; background: #0b0c0b; box-shadow: inset 0 2px 4px #000, 0 1px 0 rgba(255,255,255,.06); }
+  .seek-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; cursor: pointer;
+    background: radial-gradient(circle at 40% 30%, #fff1c4, var(--brass-2) 55%, var(--brass-3)); box-shadow: 0 2px 5px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.6); }
+  .seek-slider::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; border: 0; cursor: pointer;
+    background: radial-gradient(circle at 40% 30%, #fff1c4, var(--brass-2) 55%, var(--brass-3)); box-shadow: 0 2px 5px rgba(0,0,0,.7); }
   .timeline-tooltip {
-    position: fixed;
-    background: rgba(10, 10, 10, 0.95);
-    border: 1px solid var(--border);
-    border-radius: 4px;
-    padding: 15px;
-    min-width: 300px;
-    z-index: 1000;
-    pointer-events: none;
-    backdrop-filter: blur(10px);
+    position: absolute; z-index: 200; width: 300px; max-width: 86vw; padding: 12px; border-radius: 12px; pointer-events: none;
+    background: rgba(40,36,30,.72); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    border: 1px solid rgba(255,255,255,.12); box-shadow: 0 18px 40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.15);
   }
-  
-  .tooltip-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 10px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #1a1a1a;
-  }
-  
-  .tooltip-time {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1rem;
-    color: #fff;
-  }
-  
-  .tooltip-activation {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 1rem;
-    color: var(--accent-cyan);
-  }
-  
-  .tooltip-images {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
-    margin: 10px 0;
-  }
-  
-  .tooltip-images img {
-    width: 100%;
-    height: 60px;
-    object-fit: cover;
-    border-radius: 2px;
-    border: 1px solid #1a1a1a;
-  }
-  
-  .tooltip-verdict {
-    font-size: 0.85rem;
-    color: var(--text-main);
-    line-height: 1.4;
-  }
-  
-  .tooltip-no-event {
-    font-size: 0.8rem;
-    color: var(--text-dim);
-    font-style: italic;
-  }
-  
-  .event-legend {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 20px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-  }
-  
-  .legend-item {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 15px;
-    background: rgba(0,0,0,0.3);
-    border: 1px solid #1a1a1a;
-    border-radius: 2px;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-  
-  .legend-item:hover {
-    background: rgba(255,255,255,0.05);
-    border-color: var(--border);
-  }
-  
-  .legend-color {
-    width: 12px;
-    height: 12px;
-    border-radius: 2px;
-  }
-  
-  .legend-time {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--text-dim);
-  }
-  
-  .legend-name {
-    font-size: 0.8rem;
-    color: #fff;
-  }
+  .tooltip-header { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .tooltip-time { font-family: var(--mono); color: #fff; font-size: .9rem; }
+  .tooltip-activation { font-family: var(--mono); color: var(--amber-hot); font-size: .9rem; }
+  .tooltip-images { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin: 8px 0; }
+  .tooltip-images :global(img) { width: 100%; height: 54px; object-fit: cover; border-radius: 4px; }
+  .tooltip-verdict { font-size: .82rem; color: var(--text); line-height: 1.4; }
+  .tooltip-no-event { font-size: .8rem; color: var(--text-dim); font-style: italic; }
+  .event-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; align-items: center; }
+  .legend-hint { margin-right: 4px; }
+  .legend-item { gap: 8px; padding: 8px 12px; min-height: 38px; text-transform: none; letter-spacing: .02em; }
+  .legend-time { font-family: var(--mono); font-size: .7rem; color: var(--text-dim); }
+  .legend-name { font-size: .8rem; font-family: var(--sans); }
+  @media (max-width: 640px) { .x-axis { font-size: .55rem; } .x-axis span:nth-child(even) { display: none; } .timeline-section { padding-left: 12px; padding-right: 12px; } }
 </style>

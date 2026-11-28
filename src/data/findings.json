@@ -19,37 +19,32 @@
     "image_chaos": "for_sure_chaos_shriek_023810_shred.png",
     "image_pitch": "for_sure_chaos_shriek_023810_shriek.png",
     "md5": "9c122e2d8e1a5de1918f8b3dce704455",
-    "expert_analysis": {
-      "verdict": "VERDICT: 100% Terror Scream.",
-      "why": "WHY: The chaos shred (Image 3) and pitch track (Image 4) perfectly match the rollercoaster baseline for human vocal cords breaking under massive adrenaline. This is not mechanical noise.",
-      "proof": "PROOF: The 21% Roughness score alongside a 16.32s delayed high-frequency shriek proves this is biological distress reacting to a previous event. No party yell or door slam produces this sustained, jagged spectral density."
-    },
     "laion_clap": {
-      "model": "LAION-CLAP (Contrastive Language-Audio Pretraining)",
-      "description": "Semantic audio-text similarity analysis using 630K+ audio-text pairs",
+      "model": "LAION-CLAP (laion/clap-htsat-unfused), zero-shot audio–text similarity",
+      "description": "Whole 2-minute clip scored against 11 text queries. The model only hears a random 10 s crop of the clip, so scores change from run to run.",
       "top_matches": [
         {
           "description": "weird loud non-slam non-bang non-yell sound at 109 seconds",
-          "similarity": 0.35
+          "similarity": 0.353
         },
         {
           "description": "faint talking or yelling from 110 to 120 seconds",
-          "similarity": 0.25
+          "similarity": 0.2554
         },
         {
           "description": "faint male voice in pain around 90 seconds",
-          "similarity": 0.24
+          "similarity": 0.2448
         },
         {
           "description": "faint whimpering and fast yelling or whimper spikes at 96 to 98 seconds",
-          "similarity": 0.21
+          "similarity": 0.2143
         }
       ],
       "key_findings": [
-        "Peak match at 109 seconds: 'weird loud non-slam non-bang non-yell sound' (0.35 cosine similarity)",
-        "Temporal correlation: Pain vocalizations detected at 90s, whimpering at 96-98s",
-        "Multiple distress signatures: Heatmap shows sustained chaotic/distressed human voices",
-        "Cross-validation: LAION-CLAP confirms VGGish acoustic novelty peaks align with semantic distress descriptions"
+        "Original March 2026 run (unseeded): top label 0.3530. The 2026-11-28 rerun with seeds 0–4 kept the same top label but scored it 0.3175 / 0.2589 / 0.3181 / 0.3224 / 0.3767, so treat ~0.26–0.38 as the range, not 0.353 as a fixed value.",
+        "The query wording comes from Matthew’s own listening note (“weird loud sound 109”). CLAP has no clock, so “at 109 seconds” in the text is not a time match.",
+        "Chunked rerun (15 s chunks, 9 queries): top cell “loud yelp not anger” 0.383 in the chunk centred 67.5 s into the clip (≈02:38:17.5).",
+        "Distress #1 is ~18 dB quieter than the other four clips; cross-clip score comparisons are not meaningful."
       ],
       "images": {
         "event_matches": "laion_clap/event_matches.png",
@@ -119,11 +114,6 @@
     "image_chaos": "for_sure_chaos_024212_shred.png",
     "image_pitch": "for_sure_chaos_024212_shriek.png",
     "md5": "672ee2711431bddf6f9dba1c5380e1b5",
-    "expert_analysis": {
-      "verdict": "VERDICT: 100% Terror Event.",
-      "why": "WHY: A massive physical thud occurs at 12.0s, followed exactly 1.44 seconds later by an unprecedented 28.15% Roughness peak (vocal shredding).",
-      "proof": "PROOF: The AI Novelty detection maxed out at 0.83 exactly on this spike. This sequence mathematically confirms a violent impact immediately resulting in severe human distress. The visual mess on the spectrogram is unmistakable."
-    },
     "human_transcript": [
       {
         "time": "2s",
@@ -235,11 +225,6 @@
     "image_chaos": "for_sure_shriek_chaos_024230_shred.png",
     "image_pitch": "for_sure_shriek_chaos_024230_shriek.png",
     "md5": "42176d613a22bb8725c3b45b39d89a83",
-    "expert_analysis": {
-      "verdict": "VERDICT: 100% Terror Scream.",
-      "why": "WHY: Sustained high-pitch vocalizations reaching near 2000Hz (Image 4) following a massive Crest Factor physical impact. The vocal cords are pushed beyond conversational limits.",
-      "proof": "PROOF: A chaotic impact registers first, followed by a male/female screeched response driving a 24.7% initial Roughness that drops into sustained high-pitch shrieks. The AI confirms this as an acoustic anomaly consistent with profound fear."
-    },
     "human_transcript": [
       {
         "time": "2-3s",
@@ -330,12 +315,7 @@
     "image_spectrogram": "for_sure_spike_024244_mess.png",
     "image_chaos": "for_sure_spike_024244_shred.png",
     "image_pitch": "for_sure_spike_024244_shriek.png",
-    "md5": "332970848af56a20f1e4489652796d9c",
-    "expert_analysis": {
-      "verdict": "VERDICT: 100% Mechanical/Physical Impact.",
-      "why": "WHY: A staggering 21.05 dB Crest Factor spike with very low Roughness (12%). The energy is sharp, fast, and vertically aligned rather than sustained across frequencies.",
-      "proof": "PROOF: This is the acoustic signature of a heavy structure being struck, a door slamming violently, or a comparable abrupt physical force\u2014not a human scream. It serves as the physical catalyst for the distress events around it."
-    }
+    "md5": "332970848af56a20f1e4489652796d9c"
   },
   {
     "evidence_id": "for_sure_chaos_024258",
@@ -356,12 +336,7 @@
     "image_spectrogram": "for_sure_chaos_024258_mess.png",
     "image_chaos": "for_sure_chaos_024258_shred.png",
     "image_pitch": "for_sure_chaos_024258_shriek.png",
-    "md5": "6a860bf5080ac7ceca86702b96a867ed",
-    "expert_analysis": {
-      "verdict": "VERDICT: 100% Terror Scream.",
-      "why": "WHY: The shred score spikes back to 23.72%, indicating another extreme instance of vocal alarm or chaotic physical violence.",
-      "proof": "PROOF: The brick test (Image 1) shows a 16.22 dB spike, while the mess test (Image 2) shows violent broad-spectrum energy. This marks the culmination of the 2:42 sequence in chaos."
-    }
+    "md5": "6a860bf5080ac7ceca86702b96a867ed"
   },
   {
     "evidence_id": "RED_SHRIEK_022500_192",

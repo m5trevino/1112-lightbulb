@@ -1,0 +1,15 @@
+---
+const { compact = false } = Astro.props;
+---
+<div class={`legend-panel panel screws ${compact ? 'compact' : ''}`}>
+  <div class="engrave" style="margin-bottom:12px">How to read the lights · amber = strength of the reproduced model output (computed, not a verdict)</div>
+  <div class="legend">
+    <div class="legend-cell"><span class="lamp lamp--critical"></span><div><b class="level--critical">Strongest verified ★★★</b><span class="t">A reproduced model output stands out: VGGish peak ≥ 0.80 or CLAP top score ≥ 0.60. Today: Distress #3 (VGGish 0.835) and Prime Suspect #1 (CLAP 0.602).</span></div></div>
+    <div class="legend-cell"><span class="lamp lamp--high"></span><div><b class="level--high">Verified ★★☆</b><span class="t">Reproduced in the 2026-11-28 rerun, but no output crosses those bars.</span></div></div>
+    <div class="legend-cell"><span class="lamp lamp--support"></span><div><b class="level--support">Supporting</b><span class="t">Context: Matthew’s listening notes, older pipeline images and measurements.</span></div></div>
+    <div class="legend-cell"><span class="lamp"></span><div><b class="level--off">Ruled out</b><span class="t">Flagged by the peak detector but failed the distress threshold. Published for transparency.</span></div></div>
+  </div>
+</div>
+<style>
+  .legend-panel { padding: 18px 20px; padding-top: 26px; }
+</style>

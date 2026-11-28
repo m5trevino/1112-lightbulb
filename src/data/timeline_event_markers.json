@@ -10,21 +10,21 @@
     "type": "distress",
     "folder": "FOR_SURE_023810",
     "evidence_id": "for_sure_chaos_shriek_023810",
-    "description": "Human distress vocalization detected. Peak acoustic novelty with 0.61 VGGish activation.",
+    "description": "Clip 02:37:10–02:39:10 (0235.mp4 +130 s). VGGish peak 0.608 at 02:38:55.6. CLAP top label seed-dependent (0.26–0.38). ~18 dB quieter than the other clips.",
     "image_prefix": "for_sure_chaos_shriek_023810"
   },
   {
     "id": "02:42:12",
-    "name": "Prime Suspect",
+    "name": "Prime Suspect #1",
     "timestamp": "02:42:12",
     "time": "02:42:12",
-    "relative_seconds": 252,
-    "relative_pct": 60.0,
+    "relative_seconds": 312,
+    "relative_pct": 74.3,
     "color": "#ff3e3e",
     "type": "suspect",
     "folder": "FOR_SURE_024212",
     "evidence_id": "for_sure_chaos_024212",
-    "description": "SUSPICIOUS ACTIVITY: Figure observed near pool area during critical timeframe. Peak activation 0.66.",
+    "description": "Clip 02:41:12–02:43:12 (0240.mp4 +72 s). VGGish peak 0.647 at 02:42:29.8. CLAP: “panic screaming with high pitch” 0.602 at 02:42:39.5.",
     "image_prefix": "for_sure_chaos_024212"
   },
   {
@@ -32,13 +32,13 @@
     "name": "Distress Event #2",
     "timestamp": "02:42:30",
     "time": "02:42:30",
-    "relative_seconds": 270,
-    "relative_pct": 64.3,
+    "relative_seconds": 330,
+    "relative_pct": 78.6,
     "color": "#00f0ff",
     "type": "distress",
     "folder": "FOR_SURE_024230",
     "evidence_id": "for_sure_shriek_chaos_024230",
-    "description": "CONFIRMED TERROR RESPONSE. Highest activation (0.76) - clear human shriek with distress signature.",
+    "description": "Clip 02:41:30–02:43:30 (0240.mp4 +90 s). VGGish peak 0.768 at 02:42:32.4. CLAP: “overall chaotic multi-person distress…” 0.460.",
     "image_prefix": "for_sure_shriek_chaos_024230"
   },
   {
@@ -46,13 +46,13 @@
     "name": "Impact Event #1",
     "timestamp": "02:42:44",
     "time": "02:42:44",
-    "relative_seconds": 284,
-    "relative_pct": 67.6,
+    "relative_seconds": 344,
+    "relative_pct": 81.9,
     "color": "#ffaa00",
     "type": "impact",
     "folder": "FOR_SURE_024244",
     "evidence_id": "for_sure_spike_024244",
-    "description": "Mechanical impact detected. Peak activation 0.63 - structural/impact event.",
+    "description": "Clip 02:41:44–02:43:44 (0240.mp4 +104 s). VGGish peak 0.631 at 02:43:40.2 (same moment as Distress #3’s peak). CLAP: same label 0.455.",
     "image_prefix": "for_sure_spike_024244"
   },
   {
@@ -60,13 +60,13 @@
     "name": "Distress Event #3",
     "timestamp": "02:42:58",
     "time": "02:42:58",
-    "relative_seconds": 298,
-    "relative_pct": 70.9,
+    "relative_seconds": 358,
+    "relative_pct": 85.2,
     "color": "#00f0ff",
     "type": "distress",
     "folder": "FOR_SURE_024258",
     "evidence_id": "for_sure_chaos_024258",
-    "description": "SECONDARY DISTRESS SIGNAL. Maximum AI detection (0.83) - clearest distress signature.",
+    "description": "Clip 02:41:58–02:43:58 (0240.mp4 +118 s). VGGish peak 0.835 at 02:43:40.7, the highest of the five. CLAP: same label 0.392.",
     "image_prefix": "for_sure_chaos_024258"
   }
 ]

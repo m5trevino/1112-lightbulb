@@ -1,0 +1,8 @@
+---
+import { levelLabel as labels } from '../lib/significance.js';
+const { level = 'off', size = '', label = true } = Astro.props;
+---
+<span class={`level level--${level}`}>
+  <span class={`lamp lamp--${level} ${size ? 'lamp--' + size : ''}`} aria-hidden="true"></span>
+  {label && <span>{labels[level]}</span>}
+</span>

@@ -1,0 +1,50 @@
+---
+import { clockOf } from '../lib/significance.js';
+const { finding } = Astro.props;
+const wid = finding.evidence_id.replace(/\W/g, '-');
+const dateObj = new Date(finding.absolute_timestamp);
+const formattedTime = dateObj.toLocaleTimeString('en-US', { hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const formattedDate = dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+---
+<details class="ro" data-risk={finding.risk} data-reason={finding.reason}>
+  <summary>
+    <span class="lamp lamp--sm" aria-hidden="true"></span>
+    <span class="c-time">{clockOf(finding.absolute_timestamp)}</span>
+    <span class="c-name">{finding.evidence_name || `EV-${finding.folder}-${finding.offset_seconds}`}</span>
+    <span class={`c-risk r-${finding.risk.toLowerCase()}`}>{finding.risk}</span>
+    <span class="c-reason">{finding.reason}</span>
+    <span class="c-score">{finding.score}</span>
+  </summary>
+  <div class="ro-body">
+    <div class="screen player">
+      <div id={`waveform-${wid}`} class="waveform"></div>
+      <div class="controls">
+        <button class="key play-btn" data-progress="#8c8475" data-id={wid} data-url={`/data/${finding.folder}/${finding.audio_file}`}><span class="tri" aria-hidden="true">▶</span><span class="lbl">PLAY EVIDENCE</span></button>
+        <span class="mono">LOG SOURCE: {finding.source_file} @ {finding.offset_seconds}s</span>
+      </div>
+    </div>
+    <div class="ro-grid">
+      <div class="ro-analysis">
+        <p class="engrave">Original site text · early-March pipeline, not re-run</p>
+        <p class="v">{finding.expert_analysis.verdict}</p>
+        <p>{finding.expert_analysis.why}</p>
+        <p>{finding.expert_analysis.proof}</p>
+        <div class="kv">
+          <span>Detection type</span><b>SPIKE</b>
+          <span>RMS value</span><b>{finding.rms}</b>
+          <span>Spectral centroid</span><b>{finding.centroid} HZ</b>
+          <span>High-band energy</span><b>{finding.highband_ratio}</b>
+          <span>Evidence ID</span><b class="mono">{finding.evidence_id}</b>
+          <span>MD5 hash</span><b class="mono">{finding.md5}</b>
+          <span>Source timestamp</span><b class="mono">{formattedDate} // {formattedTime}</b>
+        </div>
+      </div>
+      <div class="ro-imgs">
+        <figure><figcaption>01 Brick</figcaption><img data-src={`/data/${finding.folder}/${finding.image_waveform}`} alt="Waveform" /></figure>
+        <figure><figcaption>02 Mess</figcaption><img data-src={`/data/${finding.folder}/${finding.image_spectrogram}`} alt="Spectrogram" /></figure>
+        <figure><figcaption>03 Shred</figcaption><img data-src={`/data/${finding.folder}/${finding.image_chaos}`} alt="Chaos" /></figure>
+        <figure><figcaption>04 Shriek</figcaption><img data-src={`/data/${finding.folder}/${finding.image_pitch}`} alt="Pitch" /></figure>
+      </div>
+    </div>
+  </div>
+</details>

@@ -1,0 +1,12 @@
+torch 2.14.1+cu130 | cuda available: True
+GPU: Tesla T4
+Tesla T4, 15360 MiB
+
+TF GPUs (VGGish runs on TF): [PhysicalDevice(name='/physical_device:GPU:0', device_type='GPU')]
+[0;31m---------------------------------------------------------------------------[0m[0;31mNameError[0m                                 Traceback (most recent call last)[0;32m/tmp/ipykernel_1369/205883308.py[0m in [0;36m<cell line: 0>[0;34m()[0m
+[1;32m     13[0m [0;32mexcept[0m [0mException[0m [0;32mas[0m [0me[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[1;32m     14[0m     [0mprint[0m[0;34m([0m[0;34m'tensorflow import problem:'[0m[0;34m,[0m [0mrepr[0m[0;34m([0m[0me[0m[0;34m)[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[0;32m---> 15[0;31m [0;32mif[0m [0mREQUIRE_GPU[0m [0;32mand[0m [0;32mnot[0m [0mtorch[0m[0;34m.[0m[0mcuda[0m[0;34m.[0m[0mis_available[0m[0;34m([0m[0;34m)[0m[0;34m:[0m[0;34m[0m[0;34m[0m[0m
+[0m[1;32m     16[0m     [0;32mraise[0m [0mRuntimeError[0m[0;34m([0m[0;34m'REQUIRE_GPU is True and no CUDA GPU is visible. In Colab pick Runtime > Change runtime type > T4 GPU (or connect to a local runtime that has an NVIDIA GPU).'[0m[0;34m)[0m[0;34m[0m[0;34m[0m[0m
+[1;32m     17[0m [0;34m[0m[0m
+[0;31mNameError[0m: name 'REQUIRE_GPU' is not defined

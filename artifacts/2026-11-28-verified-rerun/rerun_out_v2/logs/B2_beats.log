@@ -1,0 +1,61 @@
+Using device: cuda:0
+
+══════════════════════════════════════════════════════════════════════
+Processing: Distress_Event_1_023810_2MIN.wav
+══════════════════════════════════════════════════════════════════════
+Strongest spike: ~59.0s (value 0.318)
+
+══════════════════════════════════════════════════════════════════════
+Processing: Prime_Suspect_024212_2MIN.wav
+══════════════════════════════════════════════════════════════════════
+Strongest spike: ~86.9s (value 0.318)
+
+══════════════════════════════════════════════════════════════════════
+Processing: Distress_Event_2_024230_2MIN.wav
+══════════════════════════════════════════════════════════════════════
+Strongest spike: ~104.7s (value 0.318)
+
+══════════════════════════════════════════════════════════════════════
+Processing: Impact_Event_024244_2MIN.wav
+══════════════════════════════════════════════════════════════════════
+Strongest spike: ~54.9s (value 0.318)
+
+══════════════════════════════════════════════════════════════════════
+Processing: Distress_Event_3_024258_2MIN.wav
+══════════════════════════════════════════════════════════════════════
+Strongest spike: ~74.2s (value 0.318)
+
+Saved spikes: /content/drive/MyDrive/1112-king/rerun_out_v2/beats_full_spikes.csv
+                                 file  time_sec  activation
+0    Distress_Event_1_023810_2MIN.wav       1.4      0.3175
+1    Distress_Event_1_023810_2MIN.wav      20.2      0.3174
+2    Distress_Event_1_023810_2MIN.wav      43.8      0.3171
+3    Distress_Event_1_023810_2MIN.wav      56.0      0.3173
+4    Distress_Event_1_023810_2MIN.wav      59.0      0.3181
+5    Distress_Event_1_023810_2MIN.wav     104.2      0.3174
+104  Distress_Event_2_024230_2MIN.wav       0.8      0.3124
+105  Distress_Event_2_024230_2MIN.wav       2.1      0.3131
+106  Distress_Event_2_024230_2MIN.wav       8.7      0.3134
+107  Distress_Event_2_024230_2MIN.wav      10.8      0.3121
+108  Distress_Event_2_024230_2MIN.wav      12.7      0.3148
+109  Distress_Event_2_024230_2MIN.wav      16.2      0.3127
+110  Distress_Event_2_024230_2MIN.wav      19.9      0.3144
+111  Distress_Event_2_024230_2MIN.wav      26.2      0.3135
+112  Distress_Event_2_024230_2MIN.wav      27.9      0.3126
+113  Distress_Event_2_024230_2MIN.wav      29.7      0.3126
+114  Distress_Event_2_024230_2MIN.wav      30.6      0.3124
+115  Distress_Event_2_024230_2MIN.wav      32.1      0.3123
+116  Distress_Event_2_024230_2MIN.wav      32.9      0.3122
+117  Distress_Event_2_024230_2MIN.wav      33.0      0.3149
+
+Overlap Summary:
+Distress_Event_1_023810_2MIN.wav: 4/6 matched
+  [np.float64(43.8), np.float64(56.0), np.float64(59.0), np.float64(104.2)]
+Prime_Suspect_024212_2MIN.wav: 59/98 matched
+  [np.float64(42.7), np.float64(48.6), np.float64(48.9), np.float64(49.1), np.float64(52.3), np.float64(54.2), np.float64(54.4), np.float64(58.4), np.float64(59.3), np.float64(60.9), np.float64(63.8), np.float64(65.5), np.float64(75.0), np.float64(75.2), np.float64(76.1), np.float64(76.5), np.float64(76.9), np.float64(78.1), np.float64(78.4), np.float64(79.1), np.float64(79.8), np.float64(80.5), np.float64(86.5), np.float64(86.9), np.float64(87.2), np.float64(87.3), np.float64(87.4), np.float64(87.5), np.float64(88.0), np.float64(88.1), np.float64(89.3), np.float64(89.4), np.float64(89.5), np.float64(90.0), np.float64(90.0), np.float64(90.1), np.float64(90.4), np.float64(90.9), np.float64(91.7), np.float64(92.4), np.float64(92.5), np.float64(92.8), np.float64(94.4), np.float64(94.6), np.float64(94.6), np.float64(95.5), np.float64(96.3), np.float64(105.5), np.float64(105.7), np.float64(106.8), np.float64(107.2), np.float64(107.3), np.float64(107.3), np.float64(107.4), np.float64(107.4), np.float64(107.6), np.float64(107.7), np.float64(107.9), np.float64(109.8)]
+Distress_Event_2_024230_2MIN.wav: 52/92 matched
+  [np.float64(47.0), np.float64(55.2), np.float64(56.4), np.float64(56.6), np.float64(56.9), np.float64(57.3), np.float64(58.2), np.float64(58.4), np.float64(60.3), np.float64(60.5), np.float64(61.9), np.float64(63.3), np.float64(64.2), np.float64(64.2), np.float64(64.3), np.float64(64.5), np.float64(64.5), np.float64(64.7), np.float64(64.8), np.float64(72.0), np.float64(72.2), np.float64(72.5), np.float64(72.6), np.float64(72.8), np.float64(72.8), np.float64(73.1), np.float64(74.6), np.float64(74.9), np.float64(75.0), np.float64(76.0), np.float64(78.1), np.float64(79.0), np.float64(80.8), np.float64(86.9), np.float64(87.1), np.float64(88.8), np.float64(88.9), np.float64(89.1), np.float64(89.3), np.float64(89.5), np.float64(89.5), np.float64(89.8), np.float64(90.0), np.float64(97.2), np.float64(102.3), np.float64(104.3), np.float64(104.7), np.float64(104.8), np.float64(106.0), np.float64(106.1), np.float64(106.8), np.float64(110.8)]
+Impact_Event_024244_2MIN.wav: 59/93 matched
+  [np.float64(43.0), np.float64(43.2), np.float64(44.4), np.float64(44.9), np.float64(46.0), np.float64(46.4), np.float64(47.0), np.float64(47.8), np.float64(48.4), np.float64(52.4), np.float64(52.9), np.float64(53.1), np.float64(53.5), np.float64(53.6), np.float64(53.9), np.float64(54.5), np.float64(54.9), np.float64(55.1), np.float64(55.2), np.float64(55.3), np.float64(55.4), np.float64(55.5), np.float64(55.9), np.float64(56.0), np.float64(56.0), np.float64(57.4), np.float64(57.4), np.float64(57.9), np.float64(58.1), np.float64(58.3), np.float64(58.9), np.float64(60.3), np.float64(60.5), np.float64(60.6), np.float64(60.8), np.float64(62.4), np.float64(62.5), np.float64(62.6), np.float64(63.5), np.float64(64.3), np.float64(73.5), np.float64(74.7), np.float64(75.2), np.float64(75.2), np.float64(75.2), np.float64(75.4), np.float64(75.4), np.float64(75.5), np.float64(75.8), np.float64(77.8), np.float64(87.2), np.float64(87.5), np.float64(88.3), np.float64(91.4), np.float64(91.5), np.float64(91.7), np.float64(91.9), np.float64(92.2), np.float64(109.5)]
+Distress_Event_3_024258_2MIN.wav: 44/94 matched
+  [np.float64(41.3), np.float64(41.9), np.float64(41.9), np.float64(42.0), np.float64(42.2), np.float64(43.3), np.float64(44.0), np.float64(44.1), np.float64(44.4), np.float64(44.6), np.float64(44.8), np.float64(46.5), np.float64(46.8), np.float64(47.0), np.float64(48.0), np.float64(55.6), np.float64(56.9), np.float64(58.8), np.float64(59.0), np.float64(60.8), np.float64(61.3), np.float64(61.4), np.float64(61.4), np.float64(61.8), np.float64(61.9), np.float64(72.1), np.float64(72.3), np.float64(74.2), np.float64(75.5), np.float64(76.3), np.float64(76.6), np.float64(76.8), np.float64(77.9), np.float64(78.7), np.float64(90.4), np.float64(92.2), np.float64(97.8), np.float64(102.1), np.float64(102.3), np.float64(102.8), np.float64(103.2), np.float64(107.2), np.float64(107.7), np.float64(109.2)]

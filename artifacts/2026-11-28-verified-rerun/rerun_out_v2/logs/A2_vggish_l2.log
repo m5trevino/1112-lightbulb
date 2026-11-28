@@ -1,0 +1,38 @@
+Loading VGGish from TF Hub...
+Input files:
+
+======================================================================
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_1_023810_2MIN.wav
+======================================================================
+Resampling from 44100 to 16kHz...
+Peak at: 7.68 seconds (norm = 14.002)
+Image saved: /content/drive/MyDrive/1112-king/rerun_out_v2/vggish_l2/Distress_Event_1_023810_2MIN_VGGISH.png
+
+======================================================================
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Prime_Suspect_024212_2MIN.wav
+======================================================================
+Resampling from 44100 to 16kHz...
+Peak at: 84.48 seconds (norm = 15.066)
+Image saved: /content/drive/MyDrive/1112-king/rerun_out_v2/vggish_l2/Prime_Suspect_024212_2MIN_VGGISH.png
+
+======================================================================
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_2_024230_2MIN.wav
+======================================================================
+Resampling from 44100 to 16kHz...
+Peak at: 34.56 seconds (norm = 14.802)
+Image saved: /content/drive/MyDrive/1112-king/rerun_out_v2/vggish_l2/Distress_Event_2_024230_2MIN_VGGISH.png
+
+======================================================================
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Impact_Event_024244_2MIN.wav
+======================================================================
+Resampling from 44100 to 16kHz...
+Peak at: 54.72 seconds (norm = 14.742)
+Image saved: /content/drive/MyDrive/1112-king/rerun_out_v2/vggish_l2/Impact_Event_024244_2MIN_VGGISH.png
+
+======================================================================
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_3_024258_2MIN.wav
+======================================================================
+Resampling from 44100 to 16kHz...
+Peak at: 38.40 seconds (norm = 15.036)
+Image saved: /content/drive/MyDrive/1112-king/rerun_out_v2/vggish_l2/Distress_Event_3_024258_2MIN_VGGISH.png
+All done. Download the PNGs from Files tab.

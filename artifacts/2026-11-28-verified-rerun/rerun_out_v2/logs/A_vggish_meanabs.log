@@ -1,0 +1,66 @@
+/usr/local/lib/python3.13/dist-packages/tensorflow_hub/__init__.py:61: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  from pkg_resources import parse_version
+Input files:
+
+Loading VGGish Model from TF Hub...
+
+============================================================
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_1_023810_2MIN.wav
+============================================================
+Extracting VGGish features from 120.00 seconds of audio...
+
+RESULTS:
+VGGish Peak Acoustic Novelty Detected at: 105.60 seconds
+Peak Activation: 0.608
+Image saved: /content/drive/MyDrive/1112-king/rerun_out_v2/vggish_meanabs/Distress_Event_1_023810_2MIN_VGGISH.png
+============================================================
+
+
+============================================================
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Prime_Suspect_024212_2MIN.wav
+============================================================
+Extracting VGGish features from 120.00 seconds of audio...
+
+RESULTS:
+VGGish Peak Acoustic Novelty Detected at: 77.76 seconds
+Peak Activation: 0.647
+Image saved: /content/drive/MyDrive/1112-king/rerun_out_v2/vggish_meanabs/Prime_Suspect_024212_2MIN_VGGISH.png
+============================================================
+
+
+============================================================
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_2_024230_2MIN.wav
+============================================================
+Extracting VGGish features from 120.00 seconds of audio...
+
+RESULTS:
+VGGish Peak Acoustic Novelty Detected at: 62.40 seconds
+Peak Activation: 0.768
+Image saved: /content/drive/MyDrive/1112-king/rerun_out_v2/vggish_meanabs/Distress_Event_2_024230_2MIN_VGGISH.png
+============================================================
+
+
+============================================================
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Impact_Event_024244_2MIN.wav
+============================================================
+Extracting VGGish features from 120.00 seconds of audio...
+
+RESULTS:
+VGGish Peak Acoustic Novelty Detected at: 116.16 seconds
+Peak Activation: 0.631
+Image saved: /content/drive/MyDrive/1112-king/rerun_out_v2/vggish_meanabs/Impact_Event_024244_2MIN_VGGISH.png
+============================================================
+
+
+============================================================
+PROCESSING: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_3_024258_2MIN.wav
+============================================================
+Extracting VGGish features from 120.00 seconds of audio...
+
+RESULTS:
+VGGish Peak Acoustic Novelty Detected at: 102.72 seconds
+Peak Activation: 0.835
+Image saved: /content/drive/MyDrive/1112-king/rerun_out_v2/vggish_meanabs/Distress_Event_3_024258_2MIN_VGGISH.png
+============================================================
+
+ALL FILES PROCESSED. Download the PNG images from the file browser.

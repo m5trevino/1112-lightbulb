@@ -1,0 +1,43 @@
+SEED set to 2
+Loading LAION-CLAP (htsat-unfused)...
+Loading weights:   0%|          | 0/447 [00:00<?, ?it/s]
+Timeline-based queries loaded:
+ 1. people talking normally for the first 20 seconds
+ 2. anger or arguing voices around 48 seconds
+ 3. female spikes or short screams at 60 to 67 seconds
+ 4. faint voices getting faster, possibly arguing through 84 seconds
+ 5. faint male voice in pain around 90 seconds
+ 6. loud yelp sound at 92 to 94 seconds, not anger
+ 7. faint whimpering and fast yelling or whimper spikes at 96 to 98 seconds
+ 8. weird loud non-slam non-bang non-yell sound at 109 seconds
+ 9. faint talking or yelling from 110 to 120 seconds
+10. overall chaotic or distressed human voices
+11. normal quiet background night sounds or silence
+
+Upload your audio file (WAV preferred, ~2 minutes long):
+
+══════════════════════════════════════════════════════════════════════
+PROCESSING FILE: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_1_023810_2MIN.wav
+══════════════════════════════════════════════════════════════════════
+Audio loaded — duration: 120.0 seconds
+Running zero-shot inference...
+
+Zero-Shot Similarity Scores – Higher = stronger match to your description
+────────────────────────────────────────────────────────────────────────────────
+0.3181   weird loud non-slam non-bang non-yell sound at 109 seconds
+0.2533   faint talking or yelling from 110 to 120 seconds
+0.2310   faint male voice in pain around 90 seconds
+0.1983   normal quiet background night sounds or silence
+0.1763   faint whimpering and fast yelling or whimper spikes at 96 to 98 seconds
+0.1749   anger or arguing voices around 48 seconds
+0.1276   overall chaotic or distressed human voices
+0.1090   faint voices getting faster, possibly arguing through 84 seconds
+0.0615   loud yelp sound at 92 to 94 seconds, not anger
+0.0118   female spikes or short screams at 60 to 67 seconds
+-0.0361   people talking normally for the first 20 seconds
+
+Top overall match: weird loud non-slam non-bang non-yell sound at 109 seconds (0.3181)
+
+Done! High scores on female spikes, whimpering, weird sound, arguing, etc. = strong confirmation.
+If 'normal quiet background' is highest or all scores <0.20–0.25, clip is mostly ambient.
+saved C_D1_seed2

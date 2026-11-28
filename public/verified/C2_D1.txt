@@ -1,0 +1,25 @@
+SEED set to 0
+Loading weights:   0%|          | 0/447 [00:00<?, ?it/s]
+Queries: ['female spikes or short screams', 'faint whimpering or fast yelling', 'weird loud non-slam non-bang non-yell sound', 'faint male voice in pain', 'anger or arguing voices', 'loud yelp not anger', 'faint talking or yelling', 'overall chaotic or distressed human voices', 'normal quiet background or silence']
+Duration: 120.0s
+  0%|          | 0/12 [00:00<?, ?it/s] 17%|█▋        | 2/12 [00:00<00:00, 12.09it/s] 33%|███▎      | 4/12 [00:00<00:00, 11.24it/s] 50%|█████     | 6/12 [00:00<00:00, 10.79it/s] 67%|██████▋   | 8/12 [00:00<00:00, 10.69it/s] 83%|████████▎ | 10/12 [00:00<00:00, 10.70it/s]100%|██████████| 12/12 [00:01<00:00, 10.69it/s]100%|██████████| 12/12 [00:01<00:00, 10.79it/s]
+/tmp/ipykernel_1369/7451711.py:89: RuntimeWarning: More than 20 figures have been opened. Figures created through the pyplot interface (`matplotlib.pyplot.figure`) are retained until explicitly closed and may consume too much memory. (To control this warning, see the rcParam `figure.max_open_warning`). Consider using `matplotlib.pyplot.close()`.
+  plt.figure(figsize=(14, 8))
+Done! Look for vertical red/orange/lime spikes where your events are.
+TAG C2_D1 clip Distress_Event_1_023810_2MIN.wav shape (12, 9)
+overall max 0.3827851712703705
+  q01 max 0.2649 at mid 67.5s  | female spikes or short screams
+  q02 max 0.3509 at mid 67.5s  | faint whimpering or fast yelling
+  q03 max 0.2965 at mid 37.5s  | weird loud non-slam non-bang non-yell sound
+  q04 max 0.2432 at mid 27.5s  | faint male voice in pain
+  q05 max 0.1664 at mid 67.5s  | anger or arguing voices
+  q06 max 0.3828 at mid 67.5s  | loud yelp not anger
+  q07 max 0.1134 at mid 57.5s  | faint talking or yelling
+  q08 max 0.2851 at mid 57.5s  | overall chaotic or distressed human voices
+  q09 max 0.2442 at mid 27.5s  | normal quiet background or silence
+top5 cells:
+   0.3828 t_mid=67.5s  loud yelp not anger
+   0.3509 t_mid=67.5s  faint whimpering or fast yelling
+   0.3278 t_mid=57.5s  faint whimpering or fast yelling
+   0.3031 t_mid=57.5s  loud yelp not anger
+   0.2965 t_mid=37.5s  weird loud non-slam non-bang non-yell sound

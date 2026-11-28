@@ -1,0 +1,205 @@
+SEED set to 0
+Loading LAION-CLAP...
+Loading weights:   0%|          | 0/447 [00:00<?, ?it/s]
+✓ Model loaded on cuda
+Loaded 41 optimized forensic queries
+
+ 1.quiet background night sounds with distant faint voices
+ 2.people talking normally in conversational tones
+ 3.two people having a conversation
+ 4.male voice speaking calmly
+ 5.female voice talking normally
+ 6.angry or arguing voices in conversation
+ 7.faint yelling or raised voices in distance
+ 8.man crying and pleading with emotional distress
+ 9.male voice expressing pain or begging
+10.man yelling in agony or severe pain
+11.loud male voice saying fuck you aggressively
+12.woman talking loudly or shouting
+13.loud sudden bang impact or thud sound
+14.physical impact crash or door slamming
+15.man saying fuck him up in threatening tone
+16.woman screaming and crying in terror
+17.female screaming loudly in fear
+18.woman crying then suddenly stopping
+19.two men yelling loudly at the same time
+20.man laughing while woman yells wooo wooo
+21.group of men cheering and making noise
+22.multiple males acting rowdy and shouting
+23.man yelling move for xana repeatedly
+24.male voice chanting move for xana
+25.loud male voices talking over each other
+26.man yelling stop stop stop urgently
+27.male voice shouting stop repeatedly
+28.people talking back and forth rapidly
+29.faint female voice in background barely audible
+30.guys yelling loudly over each other
+31.woman yelling loud and clear
+32.one deep male voice and one high male voice talking
+33.multiple men talking and yelling simultaneously
+34.intense loud arguing and confrontation
+35.human screaming in terror or extreme fear
+36.biological distress vocalization
+37.panic screaming with high pitch
+38.mechanical impact or structural bang
+39.loud chaotic group of people yelling
+40.overall chaotic distressed human voices
+41.quiet normal background or silence
+Upload the 2-minute clip (Distress Event #1 - seconds 0-120):
+
+✓ Loaded: /content/drive/MyDrive/1112-king/orig_2MIN/Prime_Suspect_024212_2MIN.wav
+✓ Duration: 120.0s @ 48000Hz
+Analyzing 117 chunks (5.0s windows, 1.0s hop)...
+  0%|          | 0/117 [00:00<?, ?it/s]  2%|▏         | 2/117 [00:00<00:11,  9.59it/s]  3%|▎         | 3/117 [00:00<00:11,  9.56it/s]  3%|▎         | 4/117 [00:00<00:11,  9.53it/s]  4%|▍         | 5/117 [00:00<00:11,  9.42it/s]  5%|▌         | 6/117 [00:00<00:11,  9.39it/s]  6%|▌         | 7/117 [00:00<00:11,  9.40it/s]  7%|▋         | 8/117 [00:00<00:11,  9.53it/s]  9%|▊         | 10/117 [00:01<00:11,  9.71it/s]  9%|▉         | 11/117 [00:01<00:10,  9.76it/s] 10%|█         | 12/117 [00:01<00:10,  9.81it/s] 11%|█         | 13/117 [00:01<00:10,  9.74it/s] 13%|█▎        | 15/117 [00:01<00:10,  9.86it/s] 15%|█▍        | 17/117 [00:01<00:09, 10.06it/s] 16%|█▌        | 19/117 [00:01<00:09, 10.14it/s] 18%|█▊        | 21/117 [00:02<00:09, 10.10it/s] 20%|█▉        | 23/117 [00:02<00:09,  9.88it/s] 21%|██        | 24/117 [00:02<00:09,  9.81it/s] 21%|██▏       | 25/117 [00:02<00:09,  9.71it/s] 22%|██▏       | 26/117 [00:02<00:09,  9.66it/s] 24%|██▍       | 28/117 [00:02<00:09,  9.88it/s] 26%|██▌       | 30/117 [00:03<00:08, 10.03it/s] 27%|██▋       | 32/117 [00:03<00:08, 10.19it/s] 29%|██▉       | 34/117 [00:03<00:08,  9.99it/s] 30%|██▉       | 35/117 [00:03<00:08,  9.86it/s] 32%|███▏      | 37/117 [00:03<00:07, 10.05it/s] 33%|███▎      | 39/117 [00:03<00:07, 10.17it/s] 35%|███▌      | 41/117 [00:04<00:07, 10.31it/s] 37%|███▋      | 43/117 [00:04<00:07, 10.35it/s] 38%|███▊      | 45/117 [00:04<00:07,  9.92it/s] 39%|███▉      | 46/117 [00:04<00:07,  9.93it/s] 41%|████      | 48/117 [00:04<00:06, 10.10it/s] 43%|████▎     | 50/117 [00:05<00:06, 10.10it/s] 44%|████▍     | 52/117 [00:05<00:06, 10.06it/s] 46%|████▌     | 54/117 [00:05<00:06, 10.07it/s] 48%|████▊     | 56/117 [00:05<00:06,  9.86it/s] 50%|████▉     | 58/117 [00:05<00:05, 10.00it/s] 51%|█████▏    | 60/117 [00:06<00:05, 10.17it/s] 53%|█████▎    | 62/117 [00:06<00:05, 10.17it/s] 55%|█████▍    | 64/117 [00:06<00:05, 10.23it/s] 56%|█████▋    | 66/117 [00:06<00:05,  9.64it/s] 58%|█████▊    | 68/117 [00:06<00:04,  9.84it/s] 60%|█████▉    | 70/117 [00:07<00:04,  9.95it/s] 61%|██████    | 71/117 [00:07<00:04,  9.92it/s] 62%|██████▏   | 72/117 [00:07<00:04,  9.91it/s] 63%|██████▎   | 74/117 [00:07<00:04, 10.17it/s] 65%|██████▍   | 76/117 [00:07<00:04, 10.05it/s] 67%|██████▋   | 78/117 [00:07<00:03,  9.96it/s] 68%|██████▊   | 79/117 [00:07<00:03,  9.77it/s] 68%|██████▊   | 80/117 [00:08<00:03,  9.77it/s] 70%|███████   | 82/117 [00:08<00:03,  9.98it/s] 72%|███████▏  | 84/117 [00:08<00:03, 10.07it/s] 74%|███████▎  | 86/117 [00:08<00:03,  9.13it/s] 74%|███████▍  | 87/117 [00:08<00:03,  8.58it/s] 75%|███████▌  | 88/117 [00:08<00:03,  8.72it/s] 76%|███████▌  | 89/117 [00:09<00:03,  8.69it/s] 77%|███████▋  | 90/117 [00:09<00:03,  8.62it/s] 78%|███████▊  | 91/117 [00:09<00:03,  7.48it/s] 79%|███████▊  | 92/117 [00:09<00:03,  6.92it/s] 79%|███████▉  | 93/117 [00:09<00:03,  6.73it/s] 80%|████████  | 94/117 [00:09<00:03,  6.21it/s] 81%|████████  | 95/117 [00:10<00:03,  6.22it/s] 82%|████████▏ | 96/117 [00:10<00:03,  6.12it/s] 83%|████████▎ | 97/117 [00:10<00:03,  6.15it/s] 84%|████████▍ | 98/117 [00:10<00:03,  6.30it/s] 85%|████████▍ | 99/117 [00:10<00:03,  5.88it/s] 85%|████████▌ | 100/117 [00:10<00:02,  5.94it/s] 86%|████████▋ | 101/117 [00:11<00:02,  5.76it/s] 87%|████████▋ | 102/117 [00:11<00:02,  5.82it/s] 88%|████████▊ | 103/117 [00:11<00:02,  5.81it/s] 89%|████████▉ | 104/117 [00:11<00:02,  5.76it/s] 90%|████████▉ | 105/117 [00:11<00:02,  5.77it/s] 91%|█████████ | 106/117 [00:11<00:01,  5.87it/s] 91%|█████████▏| 107/117 [00:12<00:01,  5.73it/s] 92%|█████████▏| 108/117 [00:12<00:01,  5.80it/s] 93%|█████████▎| 109/117 [00:12<00:01,  6.37it/s] 94%|█████████▍| 110/117 [00:12<00:01,  5.91it/s] 95%|█████████▍| 111/117 [00:12<00:00,  6.05it/s] 96%|█████████▌| 112/117 [00:12<00:00,  5.82it/s] 97%|█████████▋| 113/117 [00:13<00:00,  6.27it/s] 97%|█████████▋| 114/117 [00:13<00:00,  5.82it/s] 98%|█████████▊| 115/117 [00:13<00:00,  6.63it/s] 99%|█████████▉| 116/117 [00:13<00:00,  7.31it/s]100%|██████████| 117/117 [00:13<00:00,  7.91it/s]100%|██████████| 117/117 [00:13<00:00,  8.61it/s]
+
+✓ Analyzed 117 chunks
+
+✓ Saved: /content/drive/MyDrive/1112-king/rerun_out_v2/laion_clap_enhanced_timeline.png
+================================================================================
+TOP CLAP MATCHES AT YOUR TRANSCRIPT TIMESTAMPS
+================================================================================
+
+40s - Your note: Man crying/pleading
+------------------------------------------------------------
+  1. 0.165 ███ overall chaotic distressed human voices
+  2. 0.141 ██ faint yelling or raised voices in distance
+  3. 0.131 ██ two people having a conversation
+  4. 0.097 █ male voice speaking calmly
+  5. 0.086 █ biological distress vocalization
+
+48s - Your note: Man yells agony
+------------------------------------------------------------
+  1. 0.144 ██ biological distress vocalization
+  2. 0.136 ██ overall chaotic distressed human voices
+  3. 0.107 ██ man crying and pleading with emotional distress
+  4. 0.101 ██ faint yelling or raised voices in distance
+  5. 0.086 █ woman crying then suddenly stopping
+
+54s - Your note: Says fuck you
+------------------------------------------------------------
+  1. 0.189 ███ overall chaotic distressed human voices
+  2. 0.174 ███ biological distress vocalization
+  3. 0.163 ███ panic screaming with high pitch
+  4. 0.151 ███ human screaming in terror or extreme fear
+  5. 0.121 ██ man crying and pleading with emotional distress
+
+60s - Your note: LOUD BANG
+------------------------------------------------------------
+  1. 0.294 █████ loud sudden bang impact or thud sound
+  2. 0.249 ████ mechanical impact or structural bang
+  3. 0.198 ███ biological distress vocalization
+  4. 0.191 ███ quiet normal background or silence
+  5. 0.171 ███ woman crying then suddenly stopping
+
+62s - Your note: Fuck him up
+------------------------------------------------------------
+  1. 0.281 █████ loud sudden bang impact or thud sound
+  2. 0.274 █████ mechanical impact or structural bang
+  3. 0.173 ███ biological distress vocalization
+  4. 0.141 ██ quiet background night sounds with distant faint voices
+  5. 0.137 ██ woman crying then suddenly stopping
+
+74s - Your note: Woman screams
+------------------------------------------------------------
+  1. 0.213 ████ overall chaotic distressed human voices
+  2. 0.163 ███ biological distress vocalization
+  3. 0.140 ██ man crying and pleading with emotional distress
+  4. 0.107 ██ woman screaming and crying in terror
+  5. 0.106 ██ one deep male voice and one high male voice talking
+
+79s - Your note: Move for Xana
+------------------------------------------------------------
+  1. 0.286 █████ panic screaming with high pitch
+  2. 0.255 █████ overall chaotic distressed human voices
+  3. 0.246 ████ man laughing while woman yells wooo wooo
+  4. 0.237 ████ human screaming in terror or extreme fear
+  5. 0.224 ████ woman screaming and crying in terror
+
+96s - Your note: Stop stop stop
+------------------------------------------------------------
+  1. 0.367 ███████ male voice chanting move for xana
+  2. 0.359 ███████ two men yelling loudly at the same time
+  3. 0.329 ██████ panic screaming with high pitch
+  4. 0.308 ██████ man yelling move for xana repeatedly
+  5. 0.308 ██████ male voice shouting stop repeatedly
+
+106s - Your note: Woman yells LOUD
+------------------------------------------------------------
+  1. 0.363 ███████ overall chaotic distressed human voices
+  2. 0.339 ██████ panic screaming with high pitch
+  3. 0.320 ██████ human screaming in terror or extreme fear
+  4. 0.269 █████ woman screaming and crying in terror
+  5. 0.243 ████ female screaming loudly in fear
+
+108s - Your note: Multiple men
+------------------------------------------------------------
+  1. 0.365 ███████ panic screaming with high pitch
+  2. 0.341 ██████ human screaming in terror or extreme fear
+  3. 0.308 ██████ overall chaotic distressed human voices
+  4. 0.274 █████ woman screaming and crying in terror
+  5. 0.267 █████ female screaming loudly in fear
+✓ Saved: laion_clap_enhanced_results.json
+
+================================================================================
+ANALYSIS COMPLETE
+================================================================================
+Audio: /content/drive/MyDrive/1112-king/orig_2MIN/Prime_Suspect_024212_2MIN.wav
+Duration: 120.0s
+Queries: 41
+Time windows: 117
+
+Output files:
+  - laion_clap_enhanced_timeline.png
+  - laion_clap_enhanced_results.json
+
+Dark vertical bands in heatmap = strong semantic matches
+Compare with your transcript timestamps (colored lines)
+TAG C4_PS clip Prime_Suspect_024212_2MIN.wav shape (117, 41)
+overall max 0.6016666293144226
+  q01 max 0.1707 at mid 67.5s  | quiet background night sounds with distant faint voices
+  q02 max 0.0155 at mid 17.5s  | people talking normally in conversational tones
+  q03 max 0.1531 at mid 98.5s  | two people having a conversation
+  q04 max 0.1892 at mid 98.5s  | male voice speaking calmly
+  q05 max 0.0583 at mid 17.5s  | female voice talking normally
+  q06 max 0.1452 at mid 109.5s  | angry or arguing voices in conversation
+  q07 max 0.2095 at mid 109.5s  | faint yelling or raised voices in distance
+  q08 max 0.3646 at mid 87.5s  | man crying and pleading with emotional distress
+  q09 max 0.2516 at mid 87.5s  | male voice expressing pain or begging
+  q10 max 0.4569 at mid 87.5s  | man yelling in agony or severe pain
+  q11 max 0.1102 at mid 98.5s  | loud male voice saying fuck you aggressively
+  q12 max 0.2432 at mid 87.5s  | woman talking loudly or shouting
+  q13 max 0.3410 at mid 60.5s  | loud sudden bang impact or thud sound
+  q14 max 0.2300 at mid 62.5s  | physical impact crash or door slamming
+  q15 max 0.2058 at mid 98.5s  | man saying fuck him up in threatening tone
+  q16 max 0.5700 at mid 87.5s  | woman screaming and crying in terror
+  q17 max 0.5826 at mid 87.5s  | female screaming loudly in fear
+  q18 max 0.3041 at mid 87.5s  | woman crying then suddenly stopping
+  q19 max 0.3969 at mid 98.5s  | two men yelling loudly at the same time
+  q20 max 0.4145 at mid 89.5s  | man laughing while woman yells wooo wooo
+  q21 max 0.3600 at mid 89.5s  | group of men cheering and making noise
+  q22 max 0.3343 at mid 98.5s  | multiple males acting rowdy and shouting
+  q23 max 0.3084 at mid 95.5s  | man yelling move for xana repeatedly
+  q24 max 0.3670 at mid 95.5s  | male voice chanting move for xana
+  q25 max 0.2162 at mid 98.5s  | loud male voices talking over each other
+  q26 max 0.2594 at mid 98.5s  | man yelling stop stop stop urgently
+  q27 max 0.3080 at mid 95.5s  | male voice shouting stop repeatedly
+  q28 max 0.0896 at mid 98.5s  | people talking back and forth rapidly
+  q29 max 0.1620 at mid 68.5s  | faint female voice in background barely audible
+  q30 max 0.3319 at mid 98.5s  | guys yelling loudly over each other
+  q31 max 0.4717 at mid 87.5s  | woman yelling loud and clear
+  q32 max 0.1783 at mid 98.5s  | one deep male voice and one high male voice talking
+  q33 max 0.2543 at mid 98.5s  | multiple men talking and yelling simultaneously
+  q34 max 0.2859 at mid 89.5s  | intense loud arguing and confrontation
+  q35 max 0.5656 at mid 87.5s  | human screaming in terror or extreme fear
+  q36 max 0.3122 at mid 109.5s  | biological distress vocalization
+  q37 max 0.6017 at mid 87.5s  | panic screaming with high pitch
+  q38 max 0.3028 at mid 60.5s  | mechanical impact or structural bang
+  q39 max 0.3456 at mid 89.5s  | loud chaotic group of people yelling
+  q40 max 0.3904 at mid 76.5s  | overall chaotic distressed human voices
+  q41 max 0.1953 at mid 67.5s  | quiet normal background or silence
+top5 cells:
+   0.6017 t_mid=87.5s  panic screaming with high pitch
+   0.5971 t_mid=89.5s  panic screaming with high pitch
+   0.5826 t_mid=87.5s  female screaming loudly in fear
+   0.5700 t_mid=87.5s  woman screaming and crying in terror
+   0.5656 t_mid=87.5s  human screaming in terror or extreme fear

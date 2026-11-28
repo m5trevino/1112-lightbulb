@@ -1,0 +1,54 @@
+SEED set to 0
+Loading LAION-CLAP (htsat-unfused)...
+config.json:   0%|          | 0.00/5.39k [00:00<?, ?B/s]
+pytorch_model.bin: reconstructing file:   0%|          |  0.00B /  615MB        
+pytorch_model.bin: downloading bytes:           |  0.00B            
+Loading weights:   0%|          | 0/447 [00:00<?, ?it/s]
+model.safetensors: reconstructing file:   0%|          |  0.00B /  614MB        
+model.safetensors: downloading bytes:           |  0.00B            
+preprocessor_config.json:   0%|          | 0.00/541 [00:00<?, ?B/s]
+tokenizer_config.json:   0%|          | 0.00/384 [00:00<?, ?B/s]
+vocab.json:   0%|          | 0.00/798k [00:00<?, ?B/s]
+merges.txt:   0%|          | 0.00/456k [00:00<?, ?B/s]
+tokenizer.json:   0%|          | 0.00/2.11M [00:00<?, ?B/s]
+special_tokens_map.json:   0%|          | 0.00/280 [00:00<?, ?B/s]
+Timeline-based queries loaded:
+ 1. people talking normally for the first 20 seconds
+ 2. anger or arguing voices around 48 seconds
+ 3. female spikes or short screams at 60 to 67 seconds
+ 4. faint voices getting faster, possibly arguing through 84 seconds
+ 5. faint male voice in pain around 90 seconds
+ 6. loud yelp sound at 92 to 94 seconds, not anger
+ 7. faint whimpering and fast yelling or whimper spikes at 96 to 98 seconds
+ 8. weird loud non-slam non-bang non-yell sound at 109 seconds
+ 9. faint talking or yelling from 110 to 120 seconds
+10. overall chaotic or distressed human voices
+11. normal quiet background night sounds or silence
+
+Upload your audio file (WAV preferred, ~2 minutes long):
+
+══════════════════════════════════════════════════════════════════════
+PROCESSING FILE: /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_1_023810_2MIN.wav
+══════════════════════════════════════════════════════════════════════
+Audio loaded — duration: 120.0 seconds
+Running zero-shot inference...
+
+Zero-Shot Similarity Scores – Higher = stronger match to your description
+────────────────────────────────────────────────────────────────────────────────
+0.3175   weird loud non-slam non-bang non-yell sound at 109 seconds
+0.3006   faint whimpering and fast yelling or whimper spikes at 96 to 98 seconds
+0.2587   faint talking or yelling from 110 to 120 seconds
+0.2039   faint male voice in pain around 90 seconds
+0.1596   normal quiet background night sounds or silence
+0.1477   anger or arguing voices around 48 seconds
+0.1291   overall chaotic or distressed human voices
+0.1180   loud yelp sound at 92 to 94 seconds, not anger
+0.0735   faint voices getting faster, possibly arguing through 84 seconds
+0.0624   female spikes or short screams at 60 to 67 seconds
+-0.1211   people talking normally for the first 20 seconds
+
+Top overall match: weird loud non-slam non-bang non-yell sound at 109 seconds (0.3175)
+
+Done! High scores on female spikes, whimpering, weird sound, arguing, etc. = strong confirmation.
+If 'normal quiet background' is highest or all scores <0.20–0.25, clip is mostly ambient.
+saved C_D1_seed0

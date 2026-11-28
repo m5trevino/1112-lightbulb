@@ -1,0 +1,36 @@
+C3 clip -> /content/drive/MyDrive/1112-king/orig_2MIN/Distress_Event_3_024258_2MIN.wav
+SEED set to 0
+Loading weights:   0%|          | 0/447 [00:00<?, ?it/s]
+Queries loaded
+Duration: 120.0s
+  0%|          | 0/12 [00:00<?, ?it/s]  8%|▊         | 1/12 [00:00<00:01,  9.98it/s] 17%|█▋        | 2/12 [00:00<00:01,  9.92it/s] 25%|██▌       | 3/12 [00:00<00:00,  9.91it/s] 33%|███▎      | 4/12 [00:00<00:00,  9.78it/s] 42%|████▏     | 5/12 [00:00<00:00,  9.41it/s] 50%|█████     | 6/12 [00:00<00:00,  9.39it/s] 58%|█████▊    | 7/12 [00:00<00:00,  9.51it/s] 67%|██████▋   | 8/12 [00:00<00:00,  9.64it/s] 75%|███████▌  | 9/12 [00:00<00:00,  9.20it/s] 83%|████████▎ | 10/12 [00:01<00:00,  8.52it/s] 92%|█████████▏| 11/12 [00:01<00:00,  7.88it/s]100%|██████████| 12/12 [00:01<00:00,  6.90it/s]100%|██████████| 12/12 [00:01<00:00,  8.44it/s]
+Done. Dark bands at your times = strong matches.
+TAG C3_D3 clip Distress_Event_3_024258_2MIN.wav shape (12, 21)
+overall max 0.39169397950172424
+  q01 max 0.0247 at mid 57.5s  | loud male voice saying no or stop urgently early in the clip
+  q02 max 0.1626 at mid 57.5s  | fast conflicted talking with faint female yelling crying or pleading in background
+  q03 max 0.2472 at mid 47.5s  | faint muffled female screaming or distress cries
+  q04 max 0.0574 at mid 57.5s  | males talking getting progressively louder and more aggressive
+  q05 max 0.2051 at mid 47.5s  | possible male pleading or pain yelling
+  q06 max 0.2691 at mid 47.5s  | sporadic loud yelling or talking bursts
+  q07 max 0.0766 at mid 17.5s  | very loud triple bang or impact sound around 43 seconds
+  q08 max 0.1512 at mid 17.5s  | loud muffled sound or thud with unclear angry or scared voices in background
+  q09 max 0.2841 at mid 47.5s  | continuous nonstop loud yelling and screaming from multiple people
+  q10 max 0.3174 at mid 47.5s  | one male yelling deeply while others try to cover or overpower his voice
+  q11 max 0.0820 at mid 57.5s  | urgent male voice repeatedly saying stop stop stop
+  q12 max 0.1228 at mid 47.5s  | faint female crying or yelling overpowered by loud excited males
+  q13 max 0.1286 at mid 47.5s  | male yelling spikes with increasing loudness
+  q14 max 0.0798 at mid 57.5s  | female vocal spikes or short cries
+  q15 max 0.2083 at mid 17.5s  | loud indistinct sounds or spikes
+  q16 max 0.2342 at mid 47.5s  | intense loud arguing or confrontation
+  q17 max 0.0762 at mid 47.5s  | loud male spike possibly yelling
+  q18 max 0.0656 at mid 47.5s  | loud males talking with female screaming crying in the background
+  q19 max 0.0108 at mid 57.5s  | ending with male voices talking and yelling
+  q20 max 0.3917 at mid 47.5s  | overall chaotic multi-person distress yelling screaming and impacts
+  q21 max 0.1535 at mid 17.5s  | normal quiet or low-level background night sounds
+top5 cells:
+   0.3917 t_mid=47.5s  overall chaotic multi-person distress yelling screaming and impacts
+   0.3752 t_mid=37.5s  overall chaotic multi-person distress yelling screaming and impacts
+   0.3434 t_mid=27.5s  overall chaotic multi-person distress yelling screaming and impacts
+   0.3174 t_mid=47.5s  one male yelling deeply while others try to cover or overpower his voice
+   0.3098 t_mid=57.5s  overall chaotic multi-person distress yelling screaming and impacts

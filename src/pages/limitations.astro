@@ -1,174 +1,155 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import EvidenceCard from '../components/EvidenceCard.astro';
+import RuledOutRow from '../components/RuledOutRow.astro';
 import findings from '../data/findings.json';
 
-const others = findings.filter(f => !f.is_forsure);
+const others = findings.filter(f => !f.is_forsure)
+  .sort((a, b) => a.absolute_timestamp.localeCompare(b.absolute_timestamp));
+// group by source recording (5-minute MP4 files)
+const groups = [];
+for (const f of others) {
+  let g = groups.find(x => x.source === f.source_file);
+  if (!g) { g = { source: f.source_file, items: [] }; groups.push(g); }
+  g.items.push(f);
+}
+const count = (risk) => others.filter(f => f.risk === risk).length;
 ---
 
 <Layout title="LIMITATIONS & TRANSPARENCY | 1112 KING RD">
-  <div class="container">
-    <header>
-      <h1 class="glitch" data-text="LIMITATIONS">LIMITATIONS & TRANSPARENCY</h1>
-      <p class="tagline">FULL DISCLOSURE OF DATA & METHODOLOGY</p>
-    </header>
+  <header class="page-head panel screws">
+    <span class="eyebrow">Transparency</span>
+    <h1 class="h-display">LIMITATIONS &amp; TRANSPARENCY</h1>
+    <p class="subtitle">Full disclosure of data &amp; methodology</p>
+    <p class="lede" style="margin-top:16px">
+      To maintain the highest standard of integrity, we disclose all analyzed events, including those
+      that were ruled out. We also explicitly state the limitations of this analysis given the source material.
+    </p>
+  </header>
 
-    <section class="intro">
-      <p class="lead">
-        To maintain the highest standard of integrity, we disclose all analyzed events, including those 
-        that were ruled out. We also explicitly state the limitations of this analysis given the source material.
-      </p>
-    </section>
-
-    <section class="limitations-list">
-      <h2>KNOWN LIMITATIONS</h2>
-      <div class="limitation-card">
+  <section class="section">
+    <div class="section-head"><h2 class="h-section">Known limitations</h2><span class="rule"></span><span class="engrave">read these first</span></div>
+    <div class="grid-3">
+      <div class="caveat">
         <h3>01 // Signal-to-Noise Ratio (SNR)</h3>
-        <p>
-          The source audio is from an outdoor security camera (1112 King Rd) located approximately 50 feet 
-          from the target residence. Wind noise, road traffic, and compression artifacts significantly 
-          degrade the signal. While high-energy events (screams) cut through, subtle details may be lost.
-        </p>
+        <p>The source audio is from an outdoor security camera (1112 King Rd) located approximately 50 feet from the target residence. Wind noise, road traffic, and compression artifacts significantly degrade the signal. While high-energy events (screams) cut through, subtle details may be lost.</p>
       </div>
-
-      <div class="limitation-card">
+      <div class="caveat">
         <h3>02 // Citizen Science Scope</h3>
-        <p>
-          This analysis utilizes peer-reviewed open-source models (VGGish, BEATs, CLAP) but has not been 
-          validated by a state forensic laboratory. It is a data-driven investigation intended to transparently 
-          present acoustic anomalies, not legal proof.
-        </p>
+        <p>This analysis utilizes peer-reviewed open-source models (VGGish, BEATs, CLAP) but has not been validated by a state forensic laboratory. It is a data-driven investigation intended to transparently present acoustic anomalies, not legal proof.</p>
       </div>
-
-      <div class="limitation-card">
+      <div class="caveat">
         <h3>03 // Timeline Discrepancy</h3>
-        <p>
-          Our timestamps derive directly from the MP4 file metadata. There is a known ~30 second offset 
-          compared to some official police timelines. This may be due to clock drift or differences in 
-          reference points (e.g., "start of file" vs "wall clock time").
-        </p>
+        <p>Our timestamps derive directly from the MP4 file metadata. There is a known ~30 second offset compared to some official police timelines. This may be due to clock drift or differences in reference points (e.g., "start of file" vs "wall clock time").</p>
       </div>
-    </section>
+    </div>
+    <div class="caveat audit-note">
+      <h3>04 // Data audit and rerun (Nov 2026)</h3>
+      <p>Every figure on the earlier site was traced back to the code that printed it (or didn’t). The five 2-minute clips were then re-cut with the original command and all three models re-run on a Colab T4 on 2026-11-28. Only numbers that run printed are shown now. Removed:</p>
+      <ul>
+        <li>The whole BEATs column (spike counts and maxima). None of those values are in the BEATs output, which is flat at 0.312–0.318 on every clip.</li>
+        <li>CLAP labels and scores for events 2–5. They were copied from the Prime Suspect run or never run at all. Real CLAP runs now cover all five clips.</li>
+        <li>The old star ratings for “convergence” and the convergence-rate figure. No script ever computed them. The amber tiers are now computed from the reproduced outputs.</li>
+        <li>The Prime Suspect “AI novelty” figure (its printed VGGish peak is 0.647), two roughness figures that contradicted the printed values (now 7.56% and 19.99%), the old headline count of “high-confidence anomalies”, a claim about a figure seen on video (this is audio-only analysis), and the verdict write-ups. Those verdicts were hand-written text inserted by an early script, not analysis.</li>
+        <li>Timeline markers for the 02:42 events were drawn 60 s early (at the clip starts). They now sit at the label times.</li>
+      </ul>
+      <p>The full list is in the <a href="/methodology#provenance">Method &amp; provenance</a> section.</p>
+    </div>
+  </section>
 
-    <section class="ruled-out">
-      <div class="ruled-out-header">
-        <h2>THE "NULL" RESULTS ({others.length} Events)</h2>
-        <p>
-          We analyzed {findings.length} total acoustic events. The following {others.length} were determined 
-          <strong>NOT</strong> to meet the strict threshold for distress. We publish them here to show we did 
-          not "cherry-pick" data.
-        </p>
-      </div>
+  <section class="section ruled-out">
+    <div class="section-head">
+      <span class="lamp lamp--lg"></span>
+      <h2 class="h-section">THE "NULL" RESULTS ({others.length} Events)</h2>
+      <span class="rule"></span>
+    </div>
+    <p class="muted" style="max-width:760px">
+      We analyzed {findings.length} total acoustic events. The following {others.length} were determined
+      <strong>NOT</strong> to meet the strict threshold for distress. We publish them here to show we did
+      not "cherry-pick" data.
+    </p>
 
-      <div class="findings-grid">
-        {others.map(finding => (
-          <EvidenceCard finding={finding} />
-        ))}
+    <div class="screen common">
+      <span class="engrave">Original site text shared by every event below · from the early-March pipeline, not re-run</span>
+      <p class="v">{others[0]?.expert_analysis.verdict}</p>
+      <p>{others[0]?.expert_analysis.why}</p>
+      <p>{others[0]?.expert_analysis.proof}</p>
+    </div>
+
+    <div class="filters">
+      <span class="engrave">Peak-detector flag</span>
+      <div class="toggle" role="group" aria-label="Filter by flag">
+        <button aria-pressed="true" data-f="ALL">All {others.length}</button>
+        <button aria-pressed="false" data-f="RED">Red {count('RED')}</button>
+        <button aria-pressed="false" data-f="YELLOW">Yellow {count('YELLOW')}</button>
       </div>
-    </section>
-  </div>
+      <span class="dim small">Tap a row to open its audio, images and measurements.</span>
+    </div>
+
+    <div class="log panel">
+      <div class="log-head"><span></span><span>Time</span><span>Event</span><span>Flag</span><span>Reason</span><span>Score</span></div>
+      {groups.map(g => (
+        <div class="log-group">
+          <div class="log-src engrave">{g.source} · {g.items.length}</div>
+          {g.items.map(f => (<RuledOutRow finding={f} />))}
+        </div>
+      ))}
+    </div>
+  </section>
 
   <script>
-    import WaveSurfer from 'wavesurfer.js';
-    
-    document.querySelectorAll('.play-btn').forEach(btn => {
-      const id = btn.getAttribute('data-id');
-      const url = btn.getAttribute('data-url');
-      
-      if (!id || !url) return;
-
-      try {
-        const ws = WaveSurfer.create({
-          container: `#waveform-${id}`,
-          waveColor: '#333',
-          progressColor: '#ffb800', // Yellow for background events
-          cursorColor: '#fff',
-          barWidth: 2,
-          height: 60,
-          url: url
-        });
-
-        btn.addEventListener('click', () => {
-          ws.playPause();
-          btn.textContent = ws.isPlaying() ? 'PAUSE' : 'PLAY EVIDENCE';
-        });
-
-        ws.on('finish', () => {
-          btn.textContent = 'PLAY EVIDENCE';
-        });
-
-        ws.on('error', (e) => {
-          console.error('WaveSurfer Error:', e, url);
-          btn.textContent = 'AUDIO MISSING';
-          btn.style.color = 'grey';
-          btn.style.borderColor = '#333';
-        });
-      } catch (err) {
-        console.error('Init Error:', err);
-      }
-    });
+    import '../scripts/players.js';
+    const buttons = document.querySelectorAll('.filters .toggle button');
+    buttons.forEach((b) => b.addEventListener('click', () => {
+      buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      const f = b.getAttribute('data-f');
+      document.querySelectorAll('.log details.ro').forEach((row) => {
+        row.hidden = !(f === 'ALL' || row.getAttribute('data-risk') === f);
+      });
+      document.querySelectorAll('.log-group').forEach((g) => {
+        g.hidden = !g.querySelector('details.ro:not([hidden])');
+      });
+    }));
   </script>
 </Layout>
 
-<style>
-  .container { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
-  
-  header { margin-bottom: 60px; border-left: 4px solid var(--accent-red); padding-left: 30px; }
-  header h1 { font-size: 3.5rem; margin: 0; line-height: 1; }
-  .tagline { color: var(--accent-red); font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; margin-top: 10px; letter-spacing: 4px; }
-
-  .lead {
-    font-size: 1.2rem;
-    line-height: 1.6;
-    color: var(--text-main);
-    max-width: 800px;
-    margin-bottom: 80px;
+<style is:global>
+  .common { margin: 18px 0; padding: 16px 18px; }
+  .common p { margin: 6px 0 0; color: var(--text-2); font-size: .92rem; }
+  .common .v, .ro .v { color: #efe6d2; font-weight: 700; }
+  .filters { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin: 18px 0 12px; }
+  .small { font-size: .82rem; }
+  .log { padding: 8px 10px 14px; }
+  .log-head, .ro > summary { display: grid; grid-template-columns: 22px 78px 1fr 70px 110px 60px; gap: 10px; align-items: center; }
+  .log-head { padding: 10px 12px; font-family: var(--mono); font-size: .6rem; letter-spacing: .16em; text-transform: uppercase; color: var(--text-dim); border-bottom: 1px solid #0b0907; }
+  .log-src { padding: 16px 12px 6px; font-size: .62rem; }
+  .ro { border-radius: 8px; }
+  .ro + .ro { border-top: 1px solid rgba(0,0,0,.35); }
+  .ro > summary { list-style: none; cursor: pointer; padding: 9px 12px; border-radius: 8px; font-size: .86rem; color: var(--text-dim); }
+  .ro > summary::-webkit-details-marker { display: none; }
+  .ro > summary:hover { background: rgba(255,255,255,.025); color: var(--text-2); }
+  .ro[open] > summary { background: rgba(0,0,0,.3); color: var(--text-2); }
+  .c-time, .c-score, .c-reason, .c-risk { font-family: var(--mono); font-size: .74rem; }
+  .c-risk { padding: 2px 6px; border-radius: 4px; background: #12100d; box-shadow: inset 0 1px 2px #000; text-align: center; }
+  .r-red { color: #b9867a; } .r-yellow { color: #b4a372; }
+  .ro-body { padding: 10px 12px 18px; }
+  .ro .player .waveform { min-height: 64px; }
+  .ro .controls { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+  .ro .mono { font-family: var(--mono); font-size: .72rem; color: var(--text-dim); word-break: break-all; }
+  .ro-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; margin-top: 14px; }
+  .ro-analysis p { margin: 0 0 6px; font-size: .86rem; color: var(--text-2); }
+  .kv { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; margin-top: 10px; font-size: .8rem; }
+  .kv span { color: var(--text-dim); } .kv b { color: var(--text-2); font-weight: 600; }
+  .ro-imgs { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
+  .ro-imgs figure { margin: 0; padding: 6px; border-radius: 8px; background: #0b0c0b; box-shadow: inset 0 2px 5px #000; }
+  .ro-imgs figcaption { font-family: var(--mono); font-size: .56rem; letter-spacing: .14em; text-transform: uppercase; color: var(--text-dim); margin: 0 2px 4px; }
+  .ro-imgs img { width: 100%; border-radius: 4px; filter: grayscale(.35); }
+  @media (max-width: 720px) {
+    .log-head { display: none; }
+    .ro > summary { grid-template-columns: 16px 64px 1fr auto; row-gap: 2px; }
+    .ro > summary .c-name { grid-column: 3 / 5; }
+    .ro > summary .c-risk { grid-column: 2; }
+    .ro > summary .c-reason { grid-column: 3; }
+    .ro > summary .c-score { grid-column: 4; }
+    .ro-grid { grid-template-columns: 1fr; }
   }
-
-  .limitations-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
-    margin-bottom: 100px;
-  }
-
-  .limitation-card {
-    background: rgba(255, 184, 0, 0.05);
-    border: 1px solid rgba(255, 184, 0, 0.2);
-    padding: 30px;
-    border-radius: 4px;
-  }
-
-  .limitation-card h3 {
-    color: var(--accent-yellow);
-    font-family: 'JetBrains Mono', monospace;
-    margin-top: 0;
-    font-size: 1rem;
-  }
-
-  .limitation-card p {
-    color: var(--text-dim);
-    line-height: 1.6;
-    margin: 0;
-    font-size: 0.95rem;
-  }
-
-  .ruled-out-header {
-    border-bottom: 1px solid var(--border);
-    padding-bottom: 20px;
-    margin-bottom: 40px;
-  }
-
-  .ruled-out-header h2 {
-    color: var(--text-dim);
-    font-family: 'JetBrains Mono', monospace;
-    margin: 0 0 10px 0;
-  }
-
-  .ruled-out-header p {
-    color: var(--text-dim);
-    max-width: 700px;
-  }
-
-  /* Re-use or adapt EvidenceCard styles if needed, but EvidenceCard is self-contained */
 </style>

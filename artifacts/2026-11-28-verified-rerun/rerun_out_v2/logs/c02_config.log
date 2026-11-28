@@ -1,0 +1,11 @@
+Distress_Event_1_023810_2MIN.wav      10584078 bytes md5 b1b0447b599c1a84f06f44f2773a2ef6 OK
+Prime_Suspect_024212_2MIN.wav         10584078 bytes md5 3065a62823ac0e600e65a9acde8b8367 OK
+Distress_Event_2_024230_2MIN.wav      10584078 bytes md5 4b832e368e24041e7a34037bbd8083a3 OK
+Impact_Event_024244_2MIN.wav          10584078 bytes md5 0b2e84a1e02d06e8d8772e5b56c66bd5 OK
+Distress_Event_3_024258_2MIN.wav      10584078 bytes md5 3fcc80a7fca1ecb1f6c3d54d6c5cc638 OK
+Distress_Event_1_023810_2MIN.wav     44100 Hz 1 ch 120.00 s PCM_16
+Prime_Suspect_024212_2MIN.wav        44100 Hz 1 ch 120.00 s PCM_16
+Distress_Event_2_024230_2MIN.wav     44100 Hz 1 ch 120.00 s PCM_16
+Impact_Event_024244_2MIN.wav         44100 Hz 1 ch 120.00 s PCM_16
+Distress_Event_3_024258_2MIN.wav     44100 Hz 1 ch 120.00 s PCM_16
+OUT_DIR = /content/drive/MyDrive/1112-king/rerun_out_v2
